@@ -3,7 +3,7 @@
 `tam_v3.1` is a set of three Tesseract 5 LSTM models for printed Tamil, one for each kind of official
 Tesseract model, fine-tuned from `tam_v3` (which comes from `tam_v2` and Tesseract's official `tam`).
 They clean the character set, add Tamil numerals, English words and punctuation, and train again on
-16,012 of tam_v3's own real scanned lines. Use them in place of `tam` or `tam_v3`; they are proposed as
+16,012 of the real scanned lines tam_v2 and tam_v3 were trained on. Use them in place of `tam` or `tam_v3`; they are proposed as
 replacements for `tam` in tessdata_best, tessdata and tessdata_fast.
 
 | | |
@@ -58,14 +58,30 @@ On the real lines, 93.0% of quotation marks are read (tam_v3 88.5%), and no line
 outside the model's character set. Reading speed on one core of an Intel i3-9100 is 46, 31 and 30 ms per
 line (best, integer, fast), within 3% of the stock networks; loading takes 0.14–0.16 s, and peak memory is 39–48 MB.
 
-**Not yet measured for tam_v3.1:** whole pages (tam_v3's 197-page test), the Tamil OCR Benchmark,
-RANLP 2025 and low-resolution scans. tam_v3's results there are in its
-[model card](models/tam_v3/README.md). Full v3.1 report: [models/tam_v3.1/RESULTS.md](models/tam_v3.1/RESULTS.md).
+**tam_v3's other tests** (run later, on 23 November 2026, with Tesseract 5.5.4; only the tessdata_best
+stock model was run; full tables on the [benchmark page](https://newsbaba24x7.github.io/tamil-tess-trainer/benchmarks/#more-tests)):
+
+| Test, CER / WER | Stock `tam` (best) | tam_v3 | **v3.1 best** | **v3.1** | **v3.1 fast** |
+|---|---:|---:|---:|---:|---:|
+| 197 real pages, default page mode | 6.30% / 31.2% | 3.40% / 19.1% | **3.20% / 18.0%** | 3.40% / 18.3% | 3.83% / 19.9% |
+| 167 of those pages shrunk to 100 DPI, CER | 6.63% | 5.50% | 4.48% | **4.43%** | 5.56% |
+| the same pages shrunk to 72 DPI, CER | **15.01%** | 22.64% | 18.15% | 17.93% | 22.12% |
+| 45 old-book pages shrunk to 72 DPI, CER | **36.02%** | 43.07% | 38.39% | 38.10% | 42.90% |
+| RANLP 2025, 7,000 synthetic lines (the paper's scoring) | 7.37% / 57.9% | **0.80% / 12.8%** | 1.21% / 19.3% | 1.27% / 20.5% | 1.46% / 22.1% |
+| Tamil OCR Benchmark, 200 lines | 5.42% / 9.9% | 1.53% / 8.5% | 1.03% / 7.2% | 1.02% / 6.9% | **0.55% / 4.9%** |
+| 1,255 lines from camera photos of documents | 11.71% / 32.1% | 9.15% / 24.6% | **8.20% / 21.1%** | 8.43% / 21.4% | 9.25% / 23.0% |
+| 3,570 handwritten lines | 52.72% / **143.0%** | 44.81% / 158.4% | **43.45%** / 156.1% | 44.15% / 161.0% | 49.98% / 166.4% |
+
+tam_best_v3.1 is better than the stock model by more than 0.5 CER points on 183 of the 197 pages and worse on none. On RANLP 2025 it
+is worse than tam_v3, mostly because it puts more spaces inside words (2,491 against 1,588); with spaces
+removed its CER is 0.45% (tam_v3 0.31%). Full v3.1 report: [models/tam_v3.1/RESULTS.md](models/tam_v3.1/RESULTS.md).
 
 ## Training data
 
-- **Real scanned lines:** 16,012 of tam_v3's 174,624 real training lines (814 archive.org pages from
-  251 books), cut again with tam_v3's line boxes. No test book was used.
+- **Real scanned lines:** 16,012 lines (814 archive.org pages from 251 books) from the real lines tam_v2
+  and tam_v3 were trained on: 12,397 from tam_v3's 357 books and 3,615 from tam_v2's 37 (tam_v3 itself
+  did not see tam_v2's lines; see [CHANGELOG.md](CHANGELOG.md)), cut again with tam_v3's line boxes. No
+  test book was used.
 - **Rendered lines:** 16,012 lines, mixed half and half with the real lines, rendered in 20 font files:
   16 for Tamil under OFL-1.1 (Noto Sans Tamil, Noto Serif Tamil, Mukta Malar, Lohit Tamil) or
   GPL-3.0-or-later with the font exception (Samyak Tamil), and 4 for English (Noto Sans and Noto Serif,
@@ -98,8 +114,13 @@ layers. The commands and scripts are in [models/tam_v3.1/README.md](models/tam_v
 - **Tesseract 5.5.0–5.5.3 command-line program:** with `--psm 7`, the fast model stops with "Floating
   point exception" on 2 of 8,211 test lines. This is Tesseract bug tesseract-ocr/tesseract#4627, fixed
   in Tesseract 5.5.4; page modes, `--psm 13` and library use were not affected.
-- Whole pages, low-resolution scans and newspapers are not measured yet; tam_v3's limits there
-  probably apply. Not for handwriting, and not for legacy-encoded (TSCII, TAB/TAM, Bamini) PDF text layers.
+- **Very low resolution:** at 72 DPI the models make more character errors than the stock model (best
+  18.15% against 15.01% on test pages shrunk to 72 DPI), though fewer than tam_v3. At 100 DPI and above
+  they make fewer. Scan at 200 DPI or more.
+- **Spaces inside words:** on RANLP 2025's synthetic lines tam_v3.1 splits more words than tam_v3 and
+  scores worse there (CER 1.21% against 0.80%).
+- Newspaper scans are not measured yet. Not for handwriting (43% CER on handwritten lines), and not for
+  legacy-encoded (TSCII, TAB/TAM, Bamini) PDF text layers.
 
 ## Other models
 

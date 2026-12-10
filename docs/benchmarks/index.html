@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tamil OCR benchmark results</title>
-<meta name="description" content="Benchmark results for tam_v3.1, open Tesseract models for printed Tamil (best, integer and fast), against Tesseract's stock Tamil models and tam_v3 on real scanned lines and rendered lines.">
+<meta name="description" content="Benchmark results for tam_v3.1, open Tesseract models for printed Tamil (best, integer and fast), against Tesseract's stock Tamil models and tam_v3 on real scanned lines and pages, rendered lines, public benchmarks and scanning resolution.">
 <meta property="og:title" content="Tamil OCR benchmark results">
-<meta property="og:description" content="tam_v3.1 against stock Tesseract and tam_v3: real scanned lines, rendered lines by category, characters, significance, speed and size.">
+<meta property="og:description" content="tam_v3.1 against stock Tesseract and tam_v3: real scanned lines and pages, rendered lines by category, public benchmarks, scanning resolution, characters, significance, speed and size.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://newsbaba24x7.github.io/tamil-tess-trainer/benchmarks/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -131,6 +131,11 @@ p { margin: 0 0 12px; }
 .card h3 { margin: 0 0 6px; font-size: 18px; }
 .card p { margin: 0; color: var(--muted); font-size: 15px; }
 .card .big { font-family: var(--display); font-weight: 800; font-size: 30px; color: var(--accent); line-height: 1.1; display: block; margin-bottom: 4px; }
+.status-card { display: grid; gap: 4px; max-width: 720px; margin-top: 6px; border-left: 4px solid var(--accent); color: inherit; text-decoration: none; }
+.status-card h3 { margin: 0; }
+.status-card:hover { text-decoration: none; border-color: var(--accent); }
+.status-card:hover h3, .status-card .more { color: var(--accent); }
+.status-card .more { font-weight: 600; font-size: 15px; margin-top: 4px; }
 
 /* Code */
 pre {
@@ -226,19 +231,20 @@ h4 { font-family: var(--display); font-weight: 700; font-size: 16px; line-height
 
 <header>
   <div class="crumbs"><a href="/tamil-tess-trainer/">Tamil OCR for Tesseract</a> › Benchmark results</div>
-  <div class="eyebrow">Measured 22 November 2026 · Tesseract 5.5.0 · 4 CPU cores</div>
+  <div class="eyebrow">Measured 22 November 2026 with Tesseract 5.5.0 and 23 November 2026 with Tesseract 5.5.4 · 4 CPU cores</div>
   <h1>Benchmark results <span class="ta" lang="ta">அளவீட்டு முடிவுகள்</span></h1>
   <p class="lede">Tests of <b>tam_v3.1</b>, the three open Tesseract models for printed Tamil (<code>tam_best_v3.1</code>,
     <code>tam_v3.1</code> and <code>tam_fast_v3.1</code>), against Tesseract's stock Tamil models from tessdata_best,
-    tessdata and tessdata_fast, and against tam_v3. No model here was trained on these test lines.</p>
-  <p class="note">Results for tam_v3 and the models before it, on more test sets (197 whole pages, RANLP 2025, the Tamil
-    OCR Benchmark, scanning resolution, handwriting and camera photos), are on the
-    <a href="tam_v3/">tam_v3 benchmark page</a>. tam_v3.1 has not been run on those tests yet.</p>
+    tessdata and tessdata_fast, and against tam_v3. No model here was trained on these test lines or pages.</p>
+  <p class="note">The line tests were run first, with Tesseract 5.5.0. tam_v3.1 was then run on tam_v3's other tests
+    (197 whole pages, scanning resolution, RANLP 2025, the Tamil OCR Benchmark, handwriting and camera photos) with
+    Tesseract 5.5.4: see <a href="#more-tests">More tests</a>. Results for the models before tam_v3.1 are on the
+    <a href="tam_v3/">tam_v3 benchmark page</a>.</p>
   <div class="summary" aria-label="What was tested">
-    <span class="chip"><b>3</b> test sets</span>
-    <span class="chip"><b>8,211</b> text lines</span>
+    <span class="chip"><b>12</b> test sets</span>
     <span class="chip"><b>8</b> models</span>
-    <span class="chip"><b>73%</b> fewer character errors than stock</span>
+    <span class="chip"><b>73%</b> fewer character errors than stock on real lines</span>
+    <span class="chip"><b>49%</b> fewer on whole pages</span>
   </div>
 </header>
 
@@ -254,6 +260,7 @@ h4 { font-family: var(--display); font-weight: 700; font-size: 16px; line-height
     <li><a href="#significance">Significance</a></li>
     <li><a href="#speed">Speed and size</a></li>
     <li><a href="#crash">Crash check</a></li>
+    <li><a href="#more-tests">More tests</a></li>
     <li><a href="#reproduce">Reproduce</a></li>
     <li><a href="tam_v3/">Earlier results</a></li>
   </ul>
@@ -273,6 +280,18 @@ h4 { font-family: var(--display); font-weight: 700; font-size: 16px; line-height
     <li><b>Rendered test lines:</b> tam_best_v3.1 is better than tam_v3 in every category of Tamil text, vowel
       signs, grantha, pulli, numerals, mixed Tamil-English and English terms. tam_fast_v3.1 is the best of all models on
       numerals, mixed text and English terms.</li>
+    <li><b>Whole pages</b> (Tesseract 5.5.4): on the 197 pages the lines were cut from, read with Tesseract's
+      own page layout, tam_best_v3.1 has a CER of 3.20%: 6% fewer
+      errors than tam_v3 (3.40%) and 49% fewer than the stock model
+      (6.30%). The gains on whole pages are smaller than on cut-out lines. It is better than the stock
+      model by more than 0.5 CER points on 183 pages and worse on 0.</li>
+    <li><b>Where tam_v3.1 is worse:</b> on RANLP 2025's synthetic lines tam_best_v3.1 has a CER of 1.21%,
+      against 0.80% for tam_v3; most of the difference is spaces put inside words
+      (2,491 against 1,588), and without spaces it is still behind
+      (0.45% against 0.31%). On pages shrunk to 72 DPI it
+      makes more character errors than the stock model (18.15% against 15.01% on test
+      pages, 38.39% against 36.02% on old books), though fewer than tam_v3. On handwriting its
+      word error rate is higher than the stock model's, though its character error rate is lower.</li>
     <li><b>Quotation marks:</b> 93.0% are read on the real lines (tam_v3 88.5%, stock 71.6%).</li>
     <li><b>Still weak:</b> Tamil numerals in tam_best_v3.1 and tam_v3.1 (57% read, stock 82%); Tamil symbols
       ௳–௺ ௐ; and word errors stay above 5%, mostly from punctuation and spacing.</li>
@@ -451,11 +470,91 @@ h4 { font-family: var(--display); font-weight: 700; font-size: 16px; line-height
     affect page modes or programs that use the Tesseract library.</p>
 </section>
 
+<section id="more-tests">
+  <h2>More tests <span class="muted small">Tesseract 5.5.4</span></h2>
+  <p class="cap">tam_v3's other test sets, run on 23 November 2026 with Tesseract 5.5.4 and scored as on the
+    <a href="tam_v3/#test-sets">tam_v3 page</a>, where each set is described. Only Tesseract's tessdata_best stock model was
+    run on these tests, not the tessdata and tessdata_fast ones. On the real test lines Tesseract 5.5.4 gives each model
+    the same CER as 5.5.0 to within 0.03 points (tam_best_v3.1 0.97%, stock
+    3.58%).</p>
+  <h4>197 real scanned pages</h4>
+  <p class="cap">Whole pages from Tamil Wikisource books, read with Tesseract's default page layout (<code>--psm 3</code>);
+    3 of the 200 sampled pages are left out because their text belongs to another page.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Model</th><th class="n">CER</th><th class="n">Tamil letters only</th><th class="n">WER</th><th class="n">Pages better / worse than stock by over 0.5 points</th></tr></thead>
+    <tbody>
+      <tr><td>Stock <code>tam</code>, tessdata_best 4.1.0</td><td class="n">6.30%</td><td class="n">4.31%</td><td class="n">31.16%</td><td class="n">–</td></tr>
+      <tr><td>tam_v3</td><td class="n">3.40%</td><td class="n">2.07%</td><td class="n">19.08%</td><td class="n">182 / 0</td></tr>
+      <tr class="ours"><td>tam_best_v3.1</td><td class="n"><b class="best">3.20%</b></td><td class="n"><b class="best">1.89%</b></td><td class="n"><b class="best">18.00%</b></td><td class="n">183 / 0</td></tr>
+      <tr class="ours"><td>tam_v3.1</td><td class="n">3.40%</td><td class="n">2.12%</td><td class="n">18.27%</td><td class="n">181 / 0</td></tr>
+      <tr class="ours"><td>tam_fast_v3.1</td><td class="n">3.83%</td><td class="n">2.45%</td><td class="n">19.89%</td><td class="n">171 / 5</td></tr>
+    </tbody>
+  </table></div>
+  <h4>Scanning resolution</h4>
+  <p class="cap">The same pages as scanned and shrunk to each resolution. 167 of the real test pages (those sharp
+    enough for 300 DPI):</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Model (CER)</th><th class="n">as scanned</th><th class="n">300 DPI</th><th class="n">200 DPI</th><th class="n">150 DPI</th><th class="n">100 DPI</th><th class="n">72 DPI</th></tr></thead>
+    <tbody>
+      <tr><td>Stock <code>tam</code>, tessdata_best 4.1.0</td><td class="n">6.41%</td><td class="n">6.18%</td><td class="n">5.83%</td><td class="n">5.88%</td><td class="n">6.63%</td><td class="n"><b class="best">15.01%</b></td></tr>
+      <tr><td>tam_v3</td><td class="n">3.40%</td><td class="n">3.51%</td><td class="n">3.52%</td><td class="n">3.90%</td><td class="n">5.50%</td><td class="n">22.64%</td></tr>
+      <tr class="ours"><td>tam_best_v3.1</td><td class="n"><b class="best">3.20%</b></td><td class="n"><b class="best">3.28%</b></td><td class="n"><b class="best">3.35%</b></td><td class="n"><b class="best">3.68%</b></td><td class="n">4.48%</td><td class="n">18.15%</td></tr>
+      <tr class="ours"><td>tam_v3.1</td><td class="n">3.42%</td><td class="n">3.46%</td><td class="n">3.42%</td><td class="n">3.71%</td><td class="n"><b class="best">4.43%</b></td><td class="n">17.93%</td></tr>
+      <tr class="ours"><td>tam_fast_v3.1</td><td class="n">3.94%</td><td class="n">3.89%</td><td class="n">3.72%</td><td class="n">3.99%</td><td class="n">5.56%</td><td class="n">22.12%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">45 pages from as many other books published before 1960:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Model (CER)</th><th class="n">as scanned</th><th class="n">300 DPI</th><th class="n">200 DPI</th><th class="n">150 DPI</th><th class="n">100 DPI</th><th class="n">72 DPI</th></tr></thead>
+    <tbody>
+      <tr><td>Stock <code>tam</code>, tessdata_best 4.1.0</td><td class="n">15.74%</td><td class="n">16.04%</td><td class="n">14.12%</td><td class="n">14.66%</td><td class="n">18.89%</td><td class="n"><b class="best">36.02%</b></td></tr>
+      <tr><td>tam_v3</td><td class="n">7.81%</td><td class="n">9.13%</td><td class="n">8.03%</td><td class="n">8.67%</td><td class="n">16.27%</td><td class="n">43.07%</td></tr>
+      <tr class="ours"><td>tam_best_v3.1</td><td class="n"><b class="best">7.43%</b></td><td class="n"><b class="best">8.76%</b></td><td class="n"><b class="best">7.59%</b></td><td class="n"><b class="best">8.09%</b></td><td class="n">14.02%</td><td class="n">38.39%</td></tr>
+      <tr class="ours"><td>tam_v3.1</td><td class="n">7.78%</td><td class="n">8.86%</td><td class="n">7.62%</td><td class="n"><b class="best">8.09%</b></td><td class="n"><b class="best">13.91%</b></td><td class="n">38.10%</td></tr>
+      <tr class="ours"><td>tam_fast_v3.1</td><td class="n">8.68%</td><td class="n">9.73%</td><td class="n">8.30%</td><td class="n">9.06%</td><td class="n">16.59%</td><td class="n">42.90%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">At 100 DPI and above tam_v3.1 makes fewer errors than the stock model. At 72 DPI it makes more, as tam_v3
+    does: almost all of their real training lines come from high-resolution scans. Scan at 300 DPI where you can.</p>
+  <h4>Line and word tests</h4>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Test set (CER / WER)</th><th class="n">Stock best</th><th class="n">tam_v3</th><th class="n">v3.1 best</th><th class="n">v3.1</th><th class="n">v3.1 fast</th></tr></thead>
+    <tbody>
+      <tr><td>RANLP 2025 synthetic lines (7,000 lines; default page mode, raw text)</td><td class="n">7.37% / 57.9%</td><td class="n"><b class="best">0.80%</b> / <b class="best">12.8%</b></td><td class="n">1.21% / 19.3%</td><td class="n">1.27% / 20.5%</td><td class="n">1.46% / 22.1%</td></tr>
+      <tr><td>Tamil OCR Benchmark (200 lines; <code>--psm 7</code>)</td><td class="n">5.42% / 9.9%</td><td class="n">1.53% / 8.5%</td><td class="n">1.03% / 7.2%</td><td class="n">1.02% / 6.9%</td><td class="n"><b class="best">0.55%</b> / <b class="best">4.9%</b></td></tr>
+      <tr><td>Rendered lines, all (2,051 lines; <code>--psm 13</code>)</td><td class="n">5.57% / 22.9%</td><td class="n">1.54% / 7.1%</td><td class="n"><b class="best">1.19%</b> / <b class="best">5.5%</b></td><td class="n"><b class="best">1.19%</b> / 5.5%</td><td class="n">1.59% / 7.3%</td></tr>
+      <tr><td>Rendered lines, 3 font families never trained on (63 lines; <code>--psm 13</code>)</td><td class="n">9.23% / 39.4%</td><td class="n">3.81% / 25.0%</td><td class="n"><b class="best">2.36%</b> / 16.1%</td><td class="n">2.41% / <b class="best">15.7%</b></td><td class="n">3.61% / 20.3%</td></tr>
+      <tr><td>Camera photos of documents (1,255 lines; <code>--psm 13</code>)</td><td class="n">11.71% / 32.1%</td><td class="n">9.15% / 24.6%</td><td class="n"><b class="best">8.20%</b> / <b class="best">21.1%</b></td><td class="n">8.43% / 21.4%</td><td class="n">9.25% / 23.0%</td></tr>
+      <tr><td>Handwritten words (16,184 words; <code>--psm 13</code>)</td><td class="n">60.03% / <b class="best">168.8%</b></td><td class="n">53.34% / 193.1%</td><td class="n"><b class="best">51.82%</b> / 177.8%</td><td class="n">52.89% / 184.3%</td><td class="n">58.57% / 191.1%</td></tr>
+      <tr><td>Handwritten lines (3,570 lines; <code>--psm 13</code>)</td><td class="n">52.72% / <b class="best">143.0%</b></td><td class="n">44.81% / 158.4%</td><td class="n"><b class="best">43.45%</b> / 156.1%</td><td class="n">44.15% / 161.0%</td><td class="n">49.98% / 166.4%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">RANLP 2025 is scored as in its paper, the text as is; its best system, Google Document AI, has a CER of
+    0.78%. No model here was trained on handwriting, and none should be used to read it: word error rates above 100%
+    mean more wrong words than words, mostly from spaces put inside handwritten words. In the camera photos, printed
+    book pages, papers and trade documents read with a CER of 1.62% or less for tam_best_v3.1,
+    handwritten notes and whiteboards with 35.54% or more.</p>
+  <h4>Speed per page</h4>
+  <p class="cap">8 real pages read 3 times each with the default page layout, one CPU thread.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Model</th><th class="n">Seconds per page</th><th class="n">Peak memory</th><th class="n">File size</th></tr></thead>
+    <tbody>
+      <tr><td>Stock <code>tam</code>, tessdata_best 4.1.0</td><td class="n">1.55 s</td><td class="n">61 MB</td><td class="n">6.0 MB</td></tr>
+      <tr><td>tam_v3</td><td class="n">1.64 s</td><td class="n">70 MB</td><td class="n">8.5 MB</td></tr>
+      <tr class="ours"><td>tam_best_v3.1</td><td class="n">1.63 s</td><td class="n">71 MB</td><td class="n">7.3 MB</td></tr>
+      <tr class="ours"><td>tam_v3.1</td><td class="n">1.20 s</td><td class="n">64 MB</td><td class="n">4.6 MB</td></tr>
+      <tr class="ours"><td>tam_fast_v3.1</td><td class="n">1.17 s</td><td class="n">63 MB</td><td class="n">4.4 MB</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
 <section id="reproduce">
   <h2>Reproduce these results</h2>
   <p>The scripts and the full report are in
     <a href="https://github.com/newsbaba24x7/tamil-tess-trainer/tree/main/models/tam_v3.1">models/tam_v3.1</a>
-    (<a href="https://github.com/newsbaba24x7/tamil-tess-trainer/blob/main/models/tam_v3.1/RESULTS.md">RESULTS.md</a>).</p>
+    (<a href="https://github.com/newsbaba24x7/tamil-tess-trainer/blob/main/models/tam_v3.1/RESULTS.md">RESULTS.md</a>).
+    The tests under More tests are run as described in the repository README for tam_v3, with tam_v3.1's files added
+    as models; <code>20_more_tests.py</code> sums their reports into <code>results/more_tests_554.json</code>.</p>
 <pre><button class="copy" type="button">Copy</button><code>git clone https://github.com/newsbaba24x7/tamil-tess-trainer && cd tamil-tess-trainer/models/tam_v3.1
 R=https://github.com/newsbaba24x7/tamil-tess-trainer/releases/download
 for f in tam_best_v3.1 tam_v3.1 tam_fast_v3.1; do mkdir -p m/$f && curl -L -o m/$f/tam.traineddata $R/v3.1.0/$f.traineddata; done
@@ -474,7 +573,7 @@ python3 -I 18_report_tables.py results > results/tables.md</code></pre>
 
 <section id="earlier">
   <h2>Earlier results</h2>
-  <p>The <a href="tam_v3/">tam_v3 benchmark page</a> keeps every test of tam_v3, tam_v2 and the research models: 197 whole
+  <p>The <a href="tam_v3/">tam_v3 benchmark page</a> keeps every test of tam_v3, tam_v2 and the research models, run with Tesseract 5.5.0: 197 whole
     pages, real lines, RANLP 2025, the Tamil OCR Benchmark, rendered lines, scanning resolution, handwriting, camera photos
     and speed per page, with BLEU, ANLS and METEOR.</p>
 </section>
@@ -483,7 +582,7 @@ python3 -I 18_report_tables.py results > results/tables.md</code></pre>
 
 <footer>
   <div><a href="/tamil-tess-trainer/">Tamil OCR for Tesseract</a> · <a href="https://github.com/newsbaba24x7/tamil-tess-trainer">github.com/newsbaba24x7/tamil-tess-trainer</a> · Apache-2.0</div>
-  <div>Measured 22 November 2026 with Tesseract 5.5.0. Generated by <code>models/tam_v3.1/19_benchmark_page.py</code> from <code>models/tam_v3.1/results</code>.</div>
+  <div>Measured 22 November 2026 with Tesseract 5.5.0 and 23 November 2026 with Tesseract 5.5.4. Generated by <code>models/tam_v3.1/19_benchmark_page.py</code> from <code>models/tam_v3.1/results</code>.</div>
 </footer>
 
 </div>

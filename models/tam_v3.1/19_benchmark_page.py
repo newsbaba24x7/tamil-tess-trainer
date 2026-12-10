@@ -3,7 +3,8 @@
 
 Every number on the page is read from this folder's results (results/*/summary.json from 10_evaluate.py,
 results/tables.md from 18_report_tables.py, results/confidence_intervals.md from bootstrap_ci.py and
-results/crash_*.txt from 17_crash_scan.py), so the page can be rebuilt after new runs. It reuses the
+results/crash_*.txt from 17_crash_scan.py, and results/more_tests_554.json from 20_more_tests.py for the
+tests run with Tesseract 5.5.4), so the page can be rebuilt after new runs. It reuses the
 stylesheet of docs/index.html, like the archived tam_v3 page (tools/make_benchmark_page.py).
 
   python3 -I models/tam_v3.1/19_benchmark_page.py            # from the repository root
@@ -17,6 +18,7 @@ ap.add_argument("--results", type=Path, default=HERE / "results")
 ap.add_argument("--index", type=Path, default=HERE.parent.parent / "docs" / "index.html", help="page whose <style> is reused")
 ap.add_argument("--out", type=Path, default=HERE.parent.parent / "docs" / "benchmarks" / "index.html")
 ap.add_argument("--date", default="22 November 2026")
+ap.add_argument("--more-date", default="23 November 2026", help="when the Tesseract 5.5.4 tests were run")
 a = ap.parse_args()
 R = a.results
 S = {k: json.loads((R / k / "summary.json").read_text(encoding="utf-8")) for k in ("real_test_psm13", "real_dev_psm13", "synthetic")}
@@ -44,6 +46,7 @@ ci = lambda s, b, base, met: CI[f"{s}: {b} vs {base} ({met})"]
 CRASH = {p.stem.replace("crash_", ""): sum(1 for l in p.read_text().splitlines() if l.startswith("CRASH"))
          for p in R.glob("crash_*.txt")}
 N_ALL = 3968 + 2854 + 1389
+MT = json.loads((R / "more_tests_554.json").read_text(encoding="utf-8"))
 
 pct = lambda x, d=2: f"{x:.{d}f}%"
 dash = lambda x: f"{x:+.2f}".replace("-", "−").replace("+", "+")
@@ -125,6 +128,57 @@ t_speed = table(["Model", "ms per line", "Model load", "Peak memory", "File size
 t_crash = table(["Model", "<code>--psm 7</code>", "<code>--psm 13</code>"],
                 [([NAME[m], str(CRASH.get(f"{m}_psm7", "–")), str(CRASH.get(f"{m}_psm13", "not scanned"))], m in OURS) for m in M])
 
+# --- more tests, Tesseract 5.5.4
+MM = ["stock_best", "tam_v3", "v31_best", "v31_int", "v31_fast"]
+MNAME = {"stock_best": NAME["up_best"], "tam_v3": "tam_v3", "v31_best": NAME["v31_best"], "v31_int": NAME["v31_std"],
+         "v31_fast": NAME["v31_fast"]}
+MOURS = {"v31_best", "v31_int", "v31_fast"}
+def mcol(xs, k, fmt=pct, lower=True):
+    return best_mark([x[k] for x in xs], fmt, lower)
+pg = [MT["pages"]["models"][m] for m in MM]
+c1, c2, c3 = mcol(pg, "cer"), mcol(pg, "tamil_cer"), mcol(pg, "wer")
+t_pages = table(["Model", "CER", "Tamil letters only", "WER", "Pages better / worse than stock by over 0.5 points"],
+                [([MNAME[m], c1[i], c2[i], c3[i], "–" if m == "stock_best" else
+                   f"{pg[i]['pages_better_than_stock']} / {pg[i]['pages_worse_than_stock']}"], m in MOURS) for i, m in enumerate(MM)])
+def t_res(key):
+    r = MT[key]; lv = r["levels"]
+    cols = [best_mark([r["models"][m][l]["cer"] for m in MM], pct) for l in lv]
+    return table(["Model (CER)"] + lv, [([MNAME[m]] + [cols[j][i] for j in range(len(lv))], m in MOURS) for i, m in enumerate(MM)])
+t_res_real, t_res_old = t_res("resolution_real"), t_res("resolution_old")
+MSETS = [("ranlp2025", "RANLP 2025 synthetic lines", "default page mode, raw text"),
+         ("tamil_ocr_benchmark", "Tamil OCR Benchmark", "<code>--psm 7</code>"),
+         ("rendered_psm13", "Rendered lines, all", "<code>--psm 13</code>"),
+         ("photos", "Camera photos of documents", "<code>--psm 13</code>"),
+         ("hw_words", "Handwritten words", "<code>--psm 13</code>"),
+         ("hw_lines", "Handwritten lines", "<code>--psm 13</code>")]
+rows = []
+for k, lab, how in MSETS:
+    x = MT[k]; n = x["lines"]; unit = "words" if k == "hw_words" else "lines"
+    cc = best_mark([x["models"][m]["cer"] for m in MM], pct); ww = best_mark([x["models"][m]["wer"] for m in MM], lambda v: f"{v:.1f}%")
+    rows.append(([f"{lab} ({n:,} {unit}; {how})"] + [f"{cc[i]} / {ww[i]}" for i in range(len(MM))], False))
+ho = [MT["rendered_psm13"]["models"][m]["held-out font"] for m in MM]
+cc = best_mark([x["cer"] for x in ho], pct); ww = best_mark([x["wer"] for x in ho], lambda v: f"{v:.1f}%")
+rows.insert(3, ([f"Rendered lines, 3 font families never trained on ({ho[0]['lines']} lines; <code>--psm 13</code>)"]
+                + [f"{cc[i]} / {ww[i]}" for i in range(len(MM))], False))
+t_more = table(["Test set (CER / WER)", "Stock best", "tam_v3", "v3.1 best", "v3.1", "v3.1 fast"], rows)
+sp = MT["speed"]["models"]
+t_pspeed = table(["Model", "Seconds per page", "Peak memory", "File size"],
+                 [([MNAME[m], f"{sp[m]['sec_per_page']:.2f} s", f"{sp[m]['peak_mb']} MB", f"{sp[m]['file_mb']:.1f} MB"], m in MOURS) for m in MM])
+P, RR, RO = MT["pages"]["models"], MT["resolution_real"], MT["resolution_old"]
+RA, RS = MT["ranlp2025"]["models"], MT["ranlp2025_spaces"]
+r72 = lambda r, m: r["models"][m]["72 DPI"]["cer"]
+PH, PRINTED = MT["photos"]["models"]["v31_best"], ("book-contents-or-covers", "papers", "trade-documents")
+drift = max(abs(MT["real_lines_psm13"]["models"][m]["cer"] - FOLD[o][0])
+            for m, o in (("stock_best", "up_best"), ("tam_v3", "v3_best"), ("v31_best", "v31_best"), ("v31_int", "v31_std"), ("v31_fast", "v31_fast")))
+# the claims written in words on the page
+assert all(RR["models"][m][l]["cer"] < RR["models"]["stock_best"][l]["cer"] and RO["models"][m][l]["cer"] < RO["models"]["stock_best"][l]["cer"]
+           for m in MOURS for l in RR["levels"] if l != "72 DPI")
+assert all(r72(r, m) > r72(r, "stock_best") for r in (RR, RO) for m in MOURS)
+assert all(r72(r, "v31_best") < r72(r, "tam_v3") for r in (RR, RO))
+assert all(MT[k]["models"][m]["wer"] > MT[k]["models"]["stock_best"]["wer"] and MT[k]["models"][m]["cer"] < MT[k]["models"]["stock_best"]["cer"]
+           for k in ("hw_words", "hw_lines") for m in ("v31_best",))
+assert RA["v31_best"]["cer"] > RA["tam_v3"]["cer"] and RS["v31_best"]["cer_without_spaces"] > RS["tam_v3"]["cer_without_spaces"]
+
 b, s3, f3 = FOLD["v31_best"], FOLD["v3_best"], FOLD["up_best"]
 q = lambda m: 100 * rt["edge"][m]["quotes “ ” ‘ ’ \" '"][0] / rt["edge"][m]["quotes “ ” ‘ ’ \" '"][1]
 num = lambda m: 100 * sy["edge"][m]["Tamil numerals ௦–௲"][0] / sy["edge"][m]["Tamil numerals ௦–௲"][1]
@@ -141,9 +195,9 @@ page = f"""<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tamil OCR benchmark results</title>
-<meta name="description" content="Benchmark results for tam_v3.1, open Tesseract models for printed Tamil (best, integer and fast), against Tesseract's stock Tamil models and tam_v3 on real scanned lines and rendered lines.">
+<meta name="description" content="Benchmark results for tam_v3.1, open Tesseract models for printed Tamil (best, integer and fast), against Tesseract's stock Tamil models and tam_v3 on real scanned lines and pages, rendered lines, public benchmarks and scanning resolution.">
 <meta property="og:title" content="Tamil OCR benchmark results">
-<meta property="og:description" content="tam_v3.1 against stock Tesseract and tam_v3: real scanned lines, rendered lines by category, characters, significance, speed and size.">
+<meta property="og:description" content="tam_v3.1 against stock Tesseract and tam_v3: real scanned lines and pages, rendered lines by category, public benchmarks, scanning resolution, characters, significance, speed and size.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://newsbaba24x7.github.io/tamil-tess-trainer/benchmarks/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -168,19 +222,20 @@ page = f"""<!doctype html>
 
 <header>
   <div class="crumbs"><a href="/tamil-tess-trainer/">Tamil OCR for Tesseract</a> › Benchmark results</div>
-  <div class="eyebrow">Measured {a.date} · Tesseract 5.5.0 · 4 CPU cores</div>
+  <div class="eyebrow">Measured {a.date} with Tesseract 5.5.0 and {a.more_date} with Tesseract {MT['tesseract']} · 4 CPU cores</div>
   <h1>Benchmark results <span class="ta" lang="ta">அளவீட்டு முடிவுகள்</span></h1>
   <p class="lede">Tests of <b>tam_v3.1</b>, the three open Tesseract models for printed Tamil (<code>tam_best_v3.1</code>,
     <code>tam_v3.1</code> and <code>tam_fast_v3.1</code>), against Tesseract's stock Tamil models from tessdata_best,
-    tessdata and tessdata_fast, and against tam_v3. No model here was trained on these test lines.</p>
-  <p class="note">Results for tam_v3 and the models before it, on more test sets (197 whole pages, RANLP 2025, the Tamil
-    OCR Benchmark, scanning resolution, handwriting and camera photos), are on the
-    <a href="tam_v3/">tam_v3 benchmark page</a>. tam_v3.1 has not been run on those tests yet.</p>
+    tessdata and tessdata_fast, and against tam_v3. No model here was trained on these test lines or pages.</p>
+  <p class="note">The line tests were run first, with Tesseract 5.5.0. tam_v3.1 was then run on tam_v3's other tests
+    (197 whole pages, scanning resolution, RANLP 2025, the Tamil OCR Benchmark, handwriting and camera photos) with
+    Tesseract {MT['tesseract']}: see <a href="#more-tests">More tests</a>. Results for the models before tam_v3.1 are on the
+    <a href="tam_v3/">tam_v3 benchmark page</a>.</p>
   <div class="summary" aria-label="What was tested">
-    <span class="chip"><b>3</b> test sets</span>
-    <span class="chip"><b>{N_ALL:,}</b> text lines</span>
+    <span class="chip"><b>12</b> test sets</span>
     <span class="chip"><b>8</b> models</span>
-    <span class="chip"><b>{fewer(b[0], f3[0])}%</b> fewer character errors than stock</span>
+    <span class="chip"><b>{fewer(b[0], f3[0])}%</b> fewer character errors than stock on real lines</span>
+    <span class="chip"><b>{fewer(P['v31_best']['cer'], P['stock_best']['cer'])}%</b> fewer on whole pages</span>
   </div>
 </header>
 
@@ -196,6 +251,7 @@ page = f"""<!doctype html>
     <li><a href="#significance">Significance</a></li>
     <li><a href="#speed">Speed and size</a></li>
     <li><a href="#crash">Crash check</a></li>
+    <li><a href="#more-tests">More tests</a></li>
     <li><a href="#reproduce">Reproduce</a></li>
     <li><a href="tam_v3/">Earlier results</a></li>
   </ul>
@@ -215,6 +271,18 @@ page = f"""<!doctype html>
     <li><b>Rendered test lines:</b> tam_best_v3.1 is better than tam_v3 in every category of Tamil text, vowel
       signs, grantha, pulli, numerals, mixed Tamil-English and English terms. tam_fast_v3.1 is the best of all models on
       numerals, mixed text and English terms.</li>
+    <li><b>Whole pages</b> (Tesseract {MT['tesseract']}): on the 197 pages the lines were cut from, read with Tesseract's
+      own page layout, tam_best_v3.1 has a CER of {pct(P['v31_best']['cer'])}: {fewer(P['v31_best']['cer'], P['tam_v3']['cer'])}% fewer
+      errors than tam_v3 ({pct(P['tam_v3']['cer'])}) and {fewer(P['v31_best']['cer'], P['stock_best']['cer'])}% fewer than the stock model
+      ({pct(P['stock_best']['cer'])}). The gains on whole pages are smaller than on cut-out lines. It is better than the stock
+      model by more than 0.5 CER points on {P['v31_best']['pages_better_than_stock']} pages and worse on {P['v31_best']['pages_worse_than_stock']}.</li>
+    <li><b>Where tam_v3.1 is worse:</b> on RANLP 2025's synthetic lines tam_best_v3.1 has a CER of {pct(RA['v31_best']['cer'])},
+      against {pct(RA['tam_v3']['cer'])} for tam_v3; most of the difference is spaces put inside words
+      ({RS['v31_best']['spaces_added']:,} against {RS['tam_v3']['spaces_added']:,}), and without spaces it is still behind
+      ({pct(RS['v31_best']['cer_without_spaces'])} against {pct(RS['tam_v3']['cer_without_spaces'])}). On pages shrunk to 72 DPI it
+      makes more character errors than the stock model ({pct(r72(RR, 'v31_best'))} against {pct(r72(RR, 'stock_best'))} on test
+      pages, {pct(r72(RO, 'v31_best'))} against {pct(r72(RO, 'stock_best'))} on old books), though fewer than tam_v3. On handwriting its
+      word error rate is higher than the stock model's, though its character error rate is lower.</li>
     <li><b>Quotation marks:</b> {q('v31_best'):.1f}% are read on the real lines (tam_v3 {q('v3_best'):.1f}%, stock {q('up_best'):.1f}%).</li>
     <li><b>Still weak:</b> Tamil numerals in tam_best_v3.1 and tam_v3.1 ({num('v31_best'):.0f}% read, stock {num('up_best'):.0f}%); Tamil symbols
       ௳–௺ ௐ; and word errors stay above 5%, mostly from punctuation and spacing.</li>
@@ -300,11 +368,44 @@ page = f"""<!doctype html>
     affect page modes or programs that use the Tesseract library.</p>
 </section>
 
+<section id="more-tests">
+  <h2>More tests <span class="muted small">Tesseract {MT['tesseract']}</span></h2>
+  <p class="cap">tam_v3's other test sets, run on {a.more_date} with Tesseract {MT['tesseract']} and scored as on the
+    <a href="tam_v3/#test-sets">tam_v3 page</a>, where each set is described. Only Tesseract's tessdata_best stock model was
+    run on these tests, not the tessdata and tessdata_fast ones. On the real test lines Tesseract {MT['tesseract']} gives each model
+    the same CER as 5.5.0 to within {drift:.2f} points (tam_best_v3.1 {pct(MT['real_lines_psm13']['models']['v31_best']['cer'])}, stock
+    {pct(MT['real_lines_psm13']['models']['stock_best']['cer'])}).</p>
+  <h4>{MT['pages']['pages']} real scanned pages</h4>
+  <p class="cap">Whole pages from Tamil Wikisource books, read with Tesseract's default page layout (<code>--psm 3</code>);
+    {MT['pages']['excluded']} of the 200 sampled pages are left out because their text belongs to another page.</p>
+  {t_pages}
+  <h4>Scanning resolution</h4>
+  <p class="cap">The same pages as scanned and shrunk to each resolution. {RR['pages']} of the real test pages (those sharp
+    enough for 300 DPI):</p>
+  {t_res_real}
+  <p class="cap">{RO['pages']} pages from as many other books published before 1960:</p>
+  {t_res_old}
+  <p class="note">At 100 DPI and above tam_v3.1 makes fewer errors than the stock model. At 72 DPI it makes more, as tam_v3
+    does: almost all of their real training lines come from high-resolution scans. Scan at 300 DPI where you can.</p>
+  <h4>Line and word tests</h4>
+  {t_more}
+  <p class="note">RANLP 2025 is scored as in its paper, the text as is; its best system, Google Document AI, has a CER of
+    0.78%. No model here was trained on handwriting, and none should be used to read it: word error rates above 100%
+    mean more wrong words than words, mostly from spaces put inside handwritten words. In the camera photos, printed
+    book pages, papers and trade documents read with a CER of {pct(max(PH[g]['cer'] for g in PRINTED))} or less for tam_best_v3.1,
+    handwritten notes and whiteboards with {pct(min(PH[g]['cer'] for g in ('notes', 'whiteboard-blackboard')))} or more.</p>
+  <h4>Speed per page</h4>
+  <p class="cap">{MT['speed']['pages']} real pages read {MT['speed']['runs']} times each with the default page layout, one CPU thread.</p>
+  {t_pspeed}
+</section>
+
 <section id="reproduce">
   <h2>Reproduce these results</h2>
   <p>The scripts and the full report are in
     <a href="https://github.com/newsbaba24x7/tamil-tess-trainer/tree/main/models/tam_v3.1">models/tam_v3.1</a>
-    (<a href="https://github.com/newsbaba24x7/tamil-tess-trainer/blob/main/models/tam_v3.1/RESULTS.md">RESULTS.md</a>).</p>
+    (<a href="https://github.com/newsbaba24x7/tamil-tess-trainer/blob/main/models/tam_v3.1/RESULTS.md">RESULTS.md</a>).
+    The tests under More tests are run as described in the repository README for tam_v3, with tam_v3.1's files added
+    as models; <code>20_more_tests.py</code> sums their reports into <code>results/more_tests_554.json</code>.</p>
 <pre><button class="copy" type="button">Copy</button><code>git clone https://github.com/newsbaba24x7/tamil-tess-trainer && cd tamil-tess-trainer/models/tam_v3.1
 R=https://github.com/newsbaba24x7/tamil-tess-trainer/releases/download
 for f in tam_best_v3.1 tam_v3.1 tam_fast_v3.1; do mkdir -p m/$f && curl -L -o m/$f/tam.traineddata $R/v3.1.0/$f.traineddata; done
@@ -323,7 +424,7 @@ python3 -I 18_report_tables.py results > results/tables.md</code></pre>
 
 <section id="earlier">
   <h2>Earlier results</h2>
-  <p>The <a href="tam_v3/">tam_v3 benchmark page</a> keeps every test of tam_v3, tam_v2 and the research models: 197 whole
+  <p>The <a href="tam_v3/">tam_v3 benchmark page</a> keeps every test of tam_v3, tam_v2 and the research models, run with Tesseract 5.5.0: 197 whole
     pages, real lines, RANLP 2025, the Tamil OCR Benchmark, rendered lines, scanning resolution, handwriting, camera photos
     and speed per page, with BLEU, ANLS and METEOR.</p>
 </section>
@@ -332,7 +433,7 @@ python3 -I 18_report_tables.py results > results/tables.md</code></pre>
 
 <footer>
   <div><a href="/tamil-tess-trainer/">Tamil OCR for Tesseract</a> · <a href="https://github.com/newsbaba24x7/tamil-tess-trainer">github.com/newsbaba24x7/tamil-tess-trainer</a> · Apache-2.0</div>
-  <div>Measured {a.date} with Tesseract 5.5.0. Generated by <code>models/tam_v3.1/19_benchmark_page.py</code> from <code>models/tam_v3.1/results</code>.</div>
+  <div>Measured {a.date} with Tesseract 5.5.0 and {a.more_date} with Tesseract {MT['tesseract']}. Generated by <code>models/tam_v3.1/19_benchmark_page.py</code> from <code>models/tam_v3.1/results</code>.</div>
 </footer>
 
 </div>

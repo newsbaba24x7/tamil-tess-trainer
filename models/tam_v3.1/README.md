@@ -89,6 +89,8 @@ python3 -I 13_error_analysis.py results/real_test_psm13 $L v31_best v3_best > an
 python3 -I 17_crash_scan.py DIR 7 all_lines.txt results/crash_NAME_psm7.txt
 # Tables and the web page (docs/benchmarks/index.html), both read from results/
 python3 -I 18_report_tables.py results > results/tables.md
+# tam_v3's other tests, run with `tamtrain lines` / `tamtrain scans` as in the repository README, summed (totals only)
+python3 -I 20_more_tests.py --reports REPORTS --pages PAGES --old-pages OLD_PAGES
 python3 -I 19_benchmark_page.py      # run inside the repository
 ```
 (`03_render_lines.py` runs without `-I` because PyGObject is a system package.)

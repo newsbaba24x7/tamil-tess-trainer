@@ -155,6 +155,30 @@ the release, so its differences are optimistic; the real test split was not.
 6. The real test set has few lines with numbers (236) or Latin (17), so those rows have wide intervals.
 7. Single-line modes on Tesseract 5.5.0–5.5.3 CLI: see the crash section (fixed in Tesseract 5.5.4).
 
+## E2. tam_v3's other tests (Tesseract 5.5.4)
+
+Run on 23 November 2026 with Tesseract 5.5.4, after the release, on the test sets of tam_v3's benchmark page and
+scored as there; only the tessdata_best stock model was run. Totals: `results/more_tests_554.json`
+(`20_more_tests.py`); all tables, with every scanning resolution and the rendered lines, are on the
+[benchmark page](https://newsbaba24x7.github.io/tamil-tess-trainer/benchmarks/#more-tests).
+
+| Test, CER / WER | Stock `tam` (best) | tam_v3 | **v3.1 best** | **v3.1** | **v3.1 fast** |
+|---|---:|---:|---:|---:|---:|
+| 197 real pages, default page mode | 6.30% / 31.2% | 3.40% / 19.1% | **3.20% / 18.0%** | 3.40% / 18.3% | 3.83% / 19.9% |
+| 167 of those pages shrunk to 100 DPI, CER | 6.63% | 5.50% | 4.48% | **4.43%** | 5.56% |
+| the same pages shrunk to 72 DPI, CER | **15.01%** | 22.64% | 18.15% | 17.93% | 22.12% |
+| 45 old-book pages shrunk to 72 DPI, CER | **36.02%** | 43.07% | 38.39% | 38.10% | 42.90% |
+| RANLP 2025, 7,000 synthetic lines (the paper's scoring) | 7.37% / 57.9% | **0.80% / 12.8%** | 1.21% / 19.3% | 1.27% / 20.5% | 1.46% / 22.1% |
+| Tamil OCR Benchmark, 200 lines | 5.42% / 9.9% | 1.53% / 8.5% | 1.03% / 7.2% | 1.02% / 6.9% | **0.55% / 4.9%** |
+| 1,255 lines from camera photos of documents | 11.71% / 32.1% | 9.15% / 24.6% | **8.20% / 21.1%** | 8.43% / 21.4% | 9.25% / 23.0% |
+| 3,570 handwritten lines | 52.72% / **143.0%** | 44.81% / 158.4% | **43.45%** / 156.1% | 44.15% / 161.0% | 49.98% / 166.4% |
+
+tam_best_v3.1 is better than the stock model by more than 0.5 CER points on 183 of the 197 pages and worse on none. It is better than tam_v3 on
+every test here except RANLP 2025, where it puts more spaces inside words (2,491 against 1,588; with spaces removed
+its CER is 0.45%, tam_v3 0.31%). At 72 DPI every tam_v3.1 file makes more character errors than the stock model; at
+100 DPI and above, fewer. On the 3,968 real test lines Tesseract 5.5.4 gives each model the same CER as 5.5.0 to
+within 0.03 points.
+
 ## How the release was chosen
 
 - **Rounds 1–3** (synthetic lines only, about 24,000 per round) improved the synthetic test but never beat tam_v3 on
@@ -280,7 +304,7 @@ Recommended next:
 `06_train_best.sh`, `select_checkpoint.sh`, `interpolate_lstm.py`, `08_train_fast.sh`, `09_package.sh`,
 `10_evaluate.py`, `11_fetch_real_test.py`, `12_prepare_real_eval.py`, `13_error_analysis.py`,
 `14_fetch_real_lines.py`, `15_train_round4.sh`, `16_quote_patterns.py`, `17_crash_scan.py`, `18_report_tables.py`, `19_benchmark_page.py`,
-`select_split.py`, `select_real.py`, `select_dev.py`, `bootstrap_ci.py`. Seeds fixed. Results: `results/`.
+`20_more_tests.py`, `select_split.py`, `select_real.py`, `select_dev.py`, `bootstrap_ci.py`. Seeds fixed. Results: `results/`.
 
 ## H. Proposed deployment configurations
 

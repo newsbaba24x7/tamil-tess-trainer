@@ -226,11 +226,11 @@ footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line);
 <div class="wrap">
 
 <header>
-  <div class="eyebrow">Open Tamil OCR · Tesseract 5 · Apache-2.0 · updated 25 Nov 2026</div>
+  <div class="eyebrow">Open Tamil OCR · Tesseract 5 · Apache-2.0 · updated 10 Dec 2026</div>
   <h1>Tamil OCR for Tesseract <span class="ta" lang="ta">தமிழ் எழுத்துணரி</span></h1>
   <p class="lede"><b>tam_v3.1</b> is a set of three open Tesseract models for printed Tamil, one for each kind of
-    official Tesseract model: best (float), integer and fast. They build on tam_v3, which was trained on 174,624 lines
-    from 394 real scanned books and periodicals whose text volunteers proofread on Tamil Wikisource. They work with the
+    official Tesseract model: best (float), integer and fast. They build on tam_v3 and tam_v2, which between them were trained on
+    174,624 lines from 394 real scanned books and periodicals whose text volunteers proofread on Tamil Wikisource. They work with the
     Tesseract you already have.</p>
   <div class="actions">
     <a class="btn primary" href="https://github.com/newsbaba24x7/tamil-tess-trainer/releases/download/v3.1.0/tam_v3.1.traineddata">Download tam_v3.1 (4.6 MB)</a>
@@ -238,10 +238,10 @@ footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line);
     <a class="btn" href="benchmarks/">Benchmark results</a>
     <a class="btn" href="https://github.com/newsbaba24x7/tamil-tess-trainer/blob/main/MODEL_CARD.md">Model card</a>
   </div>
-  <div class="summary" aria-label="Results on 3,968 real scanned lines">
-    <span class="chip"><b>73%</b> fewer character errors than stock</span>
-    <span class="chip"><b>67%</b> fewer word errors than stock</span>
-    <span class="chip"><b>14%</b> fewer character errors than tam_v3</span>
+  <div class="summary" aria-label="Results on real scanned lines and pages">
+    <span class="chip"><b>73%</b> fewer character errors than stock on real lines</span>
+    <span class="chip"><b>49%</b> fewer on whole pages</span>
+    <span class="chip"><b>14%</b> fewer than tam_v3 on real lines, 6% on whole pages</span>
     <span class="chip"><b>3</b> files: best, integer, fast</span>
   </div>
   <a class="card status-card" href="status/">
@@ -315,8 +315,8 @@ tesseract page.png out -l tam_v3.1 --tessdata-dir .     <span class="c"># writes
   <h2>Features</h2>
   <h3>The tam_v3.1 models</h3>
   <div class="grid">
-    <div class="card"><h3>Trained on real books</h3><p>tam_v3 learned from 174,624 real scanned lines from 394 books and
-      periodical issues, from 1847 to today, each paired with text that Tamil Wikisource volunteers proofread. tam_v3.1
+    <div class="card"><h3>Trained on real books</h3><p>tam_v2 and tam_v3 between them learned from 174,624 real scanned lines from
+      394 books and periodical issues, from 1847 to today, each paired with text that Tamil Wikisource volunteers proofread. tam_v3.1
       trains again on 16,012 of them, mixed with new rendered lines.</p></div>
     <div class="card"><h3>Reads pre-1978 letter shapes</h3><p>Books printed before the 1978 script reform write
       <span lang="ta">ணா றா னா ணை லை ளை னை</span> differently. tam_v3, on which tam_v3.1 builds, reads 87.8% of such words
@@ -351,7 +351,7 @@ tesseract page.png out -l tam_v3.1 --tessdata-dir .     <span class="c"># writes
   <h2>Benefits</h2>
   <div class="grid">
     <div class="card"><span class="big">73%</span><h3>Less proofreading</h3><p>Nearly three quarters fewer character errors
-      than the stock model on real scanned lines means less correcting for digitisation projects, libraries and
+      than the stock model on real scanned lines, and about half as many on whole pages, means less correcting for digitisation projects, libraries and
       volunteers.</p></div>
     <div class="card"><span class="big">₹0</span><h3>Free and open</h3><p>Apache-2.0, like Tesseract. Use it in
       personal, institutional and commercial projects. No accounts, no per-page fees.</p></div>
@@ -393,10 +393,10 @@ tesseract page.png out -l tam_v3.1 --tessdata-dir .     <span class="c"># writes
     <thead><tr><th>Model</th><th>Status</th><th>Trained on</th><th>Licence</th><th>Download</th></tr></thead>
     <tbody>
       <tr class="ours"><td>tam_v3.1<br><span class="small muted">tam_best_v3.1, tam_v3.1, tam_fast_v3.1</span></td><td><span class="pill good">Recommended</span></td>
-        <td>tam_v3, then 16,012 of its real lines and new rendered lines with Tamil numerals, English words and punctuation</td><td>Apache-2.0</td>
+        <td>tam_v3, then 16,012 of the real lines tam_v2 and tam_v3 were trained on and new rendered lines with Tamil numerals, English words and punctuation</td><td>Apache-2.0</td>
         <td><a href="https://github.com/newsbaba24x7/tamil-tess-trainer/releases/tag/v3.1.0">v3.1.0</a> · <a href="https://github.com/newsbaba24x7/tamil-tess-trainer/blob/main/MODEL_CARD.md">card</a></td></tr>
       <tr><td>tam_v3<br><span class="small muted">and tam_v3_fast</span></td><td><span class="pill quiet">Previous</span></td>
-        <td>233 font styles (licences listed in the repository) and 174,624 real scanned lines from 394 books</td><td>Apache-2.0</td>
+        <td>tam_v2, then 233 font styles (licences listed in the repository) and 150,179 real scanned lines from 357 more books</td><td>Apache-2.0</td>
         <td><a href="https://github.com/newsbaba24x7/tamil-tess-trainer/releases/tag/v3.0.0">v3.0.0</a> · <a href="https://github.com/newsbaba24x7/tamil-tess-trainer/blob/main/models/tam_v3/README.md">card</a></td></tr>
       <tr><td>tam_v2<br><span class="small muted">and tam_v2_fast</span></td><td><span class="pill quiet">Previous</span></td>
         <td>233 font styles (licences listed in the repository) and 24,445 real scanned lines; better than tam_v3 at 72–100 DPI</td><td>Apache-2.0</td>
@@ -409,7 +409,7 @@ tesseract page.png out -l tam_v3.1 --tessdata-dir .     <span class="c"># writes
         <td><a href="https://github.com/newsbaba24x7/tamil-tess-trainer/releases/tag/v1.0.0">v1.0.0</a> · <a href="https://github.com/newsbaba24x7/tamil-tess-trainer/blob/main/models/tam_multifont/README.md">card</a></td></tr>
     </tbody>
   </table></div>
-  <p class="note">What the models taught us: V1 learned its fonts very well (rendered-line CER 6.54% → 2.01%) but did not improve real scans at all. V2-research fixed old letter shapes, word spacing and stray digits and beat the stock model on real pages. tam_v2 added real scanned lines and moved to openly licensed fonts only. tam_v3 added seven times as many real lines, from 394 books and periodicals, and Wikipedia text with English names. tam_v3.1 cleaned the character set, added numerals, English words and punctuation, and made files for all three of Tesseract's model repositories.</p>
+  <p class="note">What the models taught us: V1 learned its fonts very well (rendered-line CER 6.54% → 2.01%) but did not improve real scans at all. V2-research fixed old letter shapes, word spacing and stray digits and beat the stock model on real pages. tam_v2 added real scanned lines and moved to openly licensed fonts only. tam_v3 added six times as many real lines, from 357 more books and periodicals, and Wikipedia text with English names. tam_v3.1 cleaned the character set, added numerals, English words and punctuation, and made files for all three of Tesseract's model repositories.</p>
 </section>
 
 <section id="how">
@@ -418,9 +418,9 @@ tesseract page.png out -l tam_v3.1 --tessdata-dir .     <span class="c"># writes
     <li><b>Collect fonts and check their licences</b><span>About 95 Tamil font families were collected and tested. tam_v2 and tam_v3 use 233 styles from 71 families with open licences (OFL, GPL, Apache, CC-BY) or free-use terms; 64 of them can draw the pre-1978 letter shapes.</span></li>
     <li><b>Render scan-like lines</b><span>Book text from 420 proofread Wikisource books, Tesseract's own training text and Tamil Wikipedia sentences, drawn with realistic word spacing and scan damage. Three font families are held out for testing.</span></li>
     <li><b>Cut real scans into lines</b><span>Books with enough proofread pages on Tamil Wikisource were matched with their scans on archive.org (often 600 ppi copies from the Tamil Virtual Academy) or rendered from Wikimedia's copy. Lines are kept only when their first and last words agree with the proofread text. No test book is used, and lines that share text with any test set are dropped.</span></li>
-    <li><b>Fine-tune Tesseract's model</b><span>tam_v2 was trained from tessdata_best <code>tam</code> for 100,000 iterations; tam_v3 continued from tam_v2 for 270,000 iterations on 174,624 real and 91,530 rendered lines, in sessions of 20,000, checked on 2,854 real lines from five other books. About 4.5 hours on 2 CPU threads.</span></li>
-    <li><b>tam_v3.1</b><span>tam_v3 was trained again for 20,000 iterations on 16,012 of its real lines mixed half and half with rendered lines that add Tamil numerals, English words and book punctuation, then blended with tam_v3 (0.5 each). The integer and fast versions were made from that model. Scripts: <a href="https://github.com/newsbaba24x7/tamil-tess-trainer/tree/main/models/tam_v3.1">models/tam_v3.1</a>.</span></li>
-    <li><b>Test on what it never saw</b><span>197 real pages, their 3,968 lines, the RANLP 2025 set, the Tamil OCR Benchmark and the scanning-resolution sets, against the stock model, the earlier models and a third-party model; then handwriting and camera photos of documents.</span></li>
+    <li><b>Fine-tune Tesseract's model</b><span>tam_v2 was trained from tessdata_best <code>tam</code> for 100,000 iterations; tam_v3 continued from tam_v2 for 270,000 iterations on 150,179 real lines (an import bug showed 24,445 of them twice instead of tam_v2's lines) and 91,530 rendered lines, in sessions of 20,000, checked on 2,854 real lines from five other books. About 4.5 hours on 2 CPU threads.</span></li>
+    <li><b>tam_v3.1</b><span>tam_v3 was trained again for 20,000 iterations on 16,012 of the real lines tam_v2 and tam_v3 were trained on, mixed half and half with rendered lines that add Tamil numerals, English words and book punctuation, then blended with tam_v3 (0.5 each). The integer and fast versions were made from that model. Scripts: <a href="https://github.com/newsbaba24x7/tamil-tess-trainer/tree/main/models/tam_v3.1">models/tam_v3.1</a>.</span></li>
+    <li><b>Test on what it never saw</b><span>197 real pages, their 3,968 lines, the RANLP 2025 set, the Tamil OCR Benchmark and the scanning-resolution sets, against the stock model, the earlier models and a third-party model; then handwriting and camera photos of documents. tam_v3.1 was tested on the lines first, then on all the other sets with Tesseract 5.5.4.</span></li>
   </ol>
 </section>
 
@@ -431,10 +431,14 @@ tesseract page.png out -l tam_v3.1 --tessdata-dir .     <span class="c"># writes
       punctuation and spacing.</li>
     <li><b>Tamil numerals:</b> tam_best_v3.1 and tam_v3.1 read 57% of the numerals on rendered lines (stock: 82%,
       tam_fast_v3.1: 80%); Tamil digits look like letters. The symbols <span lang="ta">௳–௺ ௐ</span> are not read by them.</li>
-    <li><b>Not yet measured for tam_v3.1:</b> whole pages, low-resolution scans, newspapers, handwriting and photos. tam_v3's
-      limits there probably still apply: spurious spaces that split words, errors that rise steeply below 150 DPI (scan
-      at 200 DPI or more), hard pages with tables or damaged print, and handwriting (45% CER). See the
-      <a href="benchmarks/tam_v3/">tam_v3 benchmark page</a>.</li>
+    <li><b>Very low resolution:</b> errors rise steeply below 150 DPI. At 72 DPI tam_best_v3.1 makes more character
+      errors than the stock model (18.15% against 15.01% on test pages shrunk to 72 DPI), though fewer than tam_v3.
+      Scan at 200 DPI or more.</li>
+    <li><b>Spaces inside words:</b> on RANLP 2025's synthetic lines tam_best_v3.1 splits more words than tam_v3 and
+      scores worse there (CER 1.21% against 0.80%).</li>
+    <li><b>Not for handwriting</b> (43% CER on handwritten lines). Camera photos of printed documents read fairly well;
+      handwritten notes and whiteboards do not. Newspaper scans are not measured yet. See
+      <a href="benchmarks/#more-tests">More tests</a>.</li>
     <li><b>Covers and posters:</b> Tesseract's default page mode often skips large or decorated titles; try <code>--psm 11</code> (sparse text).</li>
     <li><b>Single-line modes with Tesseract 5.5.0–5.5.3:</b> the command-line program can stop with "Floating point
       exception" on rare lines (tam_fast_v3.1: 2 of 8,211 test lines with <code>--psm 7</code>). This Tesseract bug is

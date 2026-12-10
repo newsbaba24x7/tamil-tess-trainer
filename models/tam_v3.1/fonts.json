@@ -43,7 +43,7 @@
    "styles_held_out_for_testing": 7,
    "rendered_train_lines": 91530,
    "rendered_test_lines": 13320,
-   "also_trained_on": "174,624 real scanned lines"
+   "also_trained_on": "150,179 real scanned lines"
   },
   "tam_v3.1": {
    "release": "v3.1.0",

@@ -5,6 +5,30 @@ Model releases are on the [Releases page](https://github.com/newsbaba24x7/tamil-
 
 ## Since v3.1.0 (documentation and website only, no model changes)
 
+### 10 December 2026
+
+- **Corrected: tam_v3's real training lines.** tam_v3 was described as trained on 174,624 real scanned lines
+  from 394 books and periodical issues, each shown once. The import step gave tam_v2's 24,445 lines (37 books)
+  and the 150,179 new lines (357 books) the same file names, so the new lines overwrote tam_v2's: tam_v3 was
+  trained on the 150,179 new lines, 24,445 of them twice, and did not see tam_v2's lines again. tam_v2 had been
+  trained on those, so tam_v2 and tam_v3 together learned from 174,624 lines from 394 books. tam_v3's measured
+  results do not change. The README, both model cards, the project page, the tam_v3 benchmark page,
+  LICENSING.md and fonts.json now say so. `tam_v3-real-lines.jsonl.gz` still marks all 174,624 lines as
+  `train`. tam_v3.1's 16,012 real lines come from both sets (12,397 from tam_v3's books, 3,615 from tam_v2's).
+- **New: tam_v3.1 on tam_v3's other tests.** Whole pages, scanning resolution, RANLP 2025, the Tamil OCR
+  Benchmark, rendered lines, handwriting and camera photos, run with Tesseract 5.5.4 on 23 November 2026, are on
+  the [benchmark page](https://newsbaba24x7.github.io/tamil-tess-trainer/benchmarks/#more-tests), in RESULTS.md
+  and in `models/tam_v3.1/results/more_tests_554.json` (totals only; `20_more_tests.py`). Where these pages said
+  "not yet measured", they now give the results, including two losses: tam_best_v3.1 is worse than tam_v3 on
+  RANLP 2025 (CER 1.21% against 0.80%) and worse than the stock model on pages shrunk to 72 DPI (18.15% against
+  15.01%).
+- **Clarified: headline figures.** "73% fewer character errors" was measured on cut-out real lines. The project
+  page, the benchmark page and the status page now say so and give the whole-page figure: 49% fewer than the
+  stock model, 6% fewer than tam_v3.
+- **Corrected: tam_v3 at low resolution.** The README and tam_v3's model card called tam_v3 about level with the
+  stock model at 72–96 DPI. On the scanning-resolution test it makes more errors at 72 DPI (22.64% against
+  15.01% on 167 test pages, 43.20% against 36.22% on 45 old-book pages); they now say so.
+
 ### 25 November 2026
 
 - **New status page.** [docs/status](https://newsbaba24x7.github.io/tamil-tess-trainer/status/) explains why

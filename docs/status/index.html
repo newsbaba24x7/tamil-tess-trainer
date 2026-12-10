@@ -175,7 +175,10 @@ footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line);
     OCR for all of them at once.</p>
   <div class="grid">
     <div class="card"><span class="big">73%</span><h3>Fewer errors</h3><p>On 3,968 lines from real scanned Tamil books,
-      tam_v3.1 makes 73% fewer character errors and 67% fewer word errors than the current <code>tam</code>.</p></div>
+      tam_v3.1 makes 73% fewer character errors and 67% fewer word errors than the current <code>tam</code>. On the
+      197 whole pages they come from, it makes 49% fewer character errors. Of all the test sets, only pages shrunk to
+      72 DPI give it more character errors (18.15% against 15.01%), and it reads Tamil numerals less reliably (57% of
+      them on rendered lines, against 82%).</p></div>
     <div class="card"><span class="big">0</span><h3>Extra steps for users</h3><p>Most people never download a model by
       hand. They install Tesseract, or a program built on it, and get <code>tam</code> from these repositories. Once
       merged, tam_v3.1 reaches them with their next update of Tesseract's language files.</p></div>
@@ -203,7 +206,7 @@ footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line);
     <tbody>
       <tr data-repo="tessdata_best" data-pr="89" data-seen="2026-11-25T17:51:38Z">
         <td class="pr"><a href="https://github.com/tesseract-ocr/tessdata_best/pull/89">tessdata_best #89</a>
-          <span class="small">Best (float) model, tam_best_v3.1: 73% fewer character errors</span></td>
+          <span class="small">Best (float) model, tam_best_v3.1: 73% fewer character errors on real lines</span></td>
         <td class="where">Open since 22 Nov 2026. It can be merged as it is, with no conflicts. No review or reply from
           the maintainers yet. A thank-you note with the results is posted on it.</td>
         <td class="next">A review by Tesseract's maintainers.</td>
@@ -211,7 +214,7 @@ footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line);
       </tr>
       <tr data-repo="tessdata" data-pr="209" data-seen="2026-11-25T17:51:42Z">
         <td class="pr"><a href="https://github.com/tesseract-ocr/tessdata/pull/209">tessdata #209</a>
-          <span class="small">Integer model, tam_v3.1: 71% fewer character errors</span></td>
+          <span class="small">Integer model, tam_v3.1: 71% fewer character errors on real lines</span></td>
         <td class="where">Open since 22 Nov 2026. It can be merged as it is, with no conflicts. No review or reply from
           the maintainers yet.</td>
         <td class="next">A review by Tesseract's maintainers.</td>
@@ -219,7 +222,7 @@ footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line);
       </tr>
       <tr data-repo="tessdata_fast" data-pr="41" data-seen="2026-11-25T17:51:47Z">
         <td class="pr"><a href="https://github.com/tesseract-ocr/tessdata_fast/pull/41">tessdata_fast #41</a>
-          <span class="small">Fast model, tam_fast_v3.1: 68% fewer character errors</span></td>
+          <span class="small">Fast model, tam_fast_v3.1: 68% fewer character errors on real lines</span></td>
         <td class="where">Open since 22 Nov 2026. It can be merged as it is, with no conflicts. No review or reply from
           the maintainers yet.</td>
         <td class="next">A review by Tesseract's maintainers.</td>
@@ -229,7 +232,9 @@ footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line);
   </table></div>
   <p class="note">Error figures compare each file with the current <code>tam</code> in the same repository, on 3,968 real
     scanned lines that no model was trained on, scored as on the <a href="../benchmarks/">benchmark page</a> (invisible
-    characters dropped, quote and dash variants treated as the same). Word errors: 67%, 67% and 63% fewer.</p>
+    characters dropped, quote and dash variants treated as the same). Word errors: 67%, 67% and 63% fewer. Whole pages,
+    scanning resolution and the other tests are on the <a href="../benchmarks/#more-tests">benchmark page</a>; there each
+    tam_v3.1 file was compared with tessdata_best's <code>tam</code> only.</p>
 </section>
 
 <section id="next">

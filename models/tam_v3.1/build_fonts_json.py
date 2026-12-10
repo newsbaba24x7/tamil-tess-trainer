@@ -204,7 +204,7 @@ doc = {
         "tam_v2": {"release": "v2.0.0", "base": "Tesseract tessdata_best/tam", "in_tam_v3_1_lineage": True,
                    **gen_summary["tam_v2"], "also_trained_on": "24,445 real scanned lines"},
         "tam_v3": {"release": "v3.0.0", "base": "tam_v2", "in_tam_v3_1_lineage": True, **gen_summary["tam_v3"],
-                   "also_trained_on": "174,624 real scanned lines"},
+                   "also_trained_on": "150,179 real scanned lines"},
         "tam_v3.1": {"release": "v3.1.0", "base": "tam_v3", "in_tam_v3_1_lineage": True, **s31,
                      "also_trained_on": "16,012 of tam_v3's real scanned training lines (mixed 50/50 with the rendered lines)",
                      "font_list_file": "models/tam_v3.1/fonts.tsv"},

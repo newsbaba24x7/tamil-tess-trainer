@@ -1,0 +1,802 @@
+{
+ "tesseract": "5.5.4",
+ "measured": "23 November 2026",
+ "models": {
+  "stock_best": "Stock tam (best)",
+  "tam_v3": "tam_v3",
+  "v31_best": "tam_v3.1 (best)",
+  "v31_int": "tam_v3.1 (integer)",
+  "v31_fast": "tam_v3.1 (fast)"
+ },
+ "real_lines_psm13": {
+  "lines": 3968,
+  "psm": 13,
+  "raw": false,
+  "crashed": 0,
+  "models": {
+   "stock_best": {
+    "cer": 3.58,
+    "wer": 21.23
+   },
+   "tam_v3": {
+    "cer": 1.13,
+    "wer": 7.9
+   },
+   "v31_best": {
+    "cer": 0.97,
+    "wer": 6.94
+   },
+   "v31_int": {
+    "cer": 1.04,
+    "wer": 6.95
+   },
+   "v31_fast": {
+    "cer": 1.3,
+    "wer": 8.24
+   }
+  }
+ },
+ "pages": {
+  "pages": 197,
+  "psm": 3,
+  "excluded": 3,
+  "crashed": 0,
+  "models": {
+   "stock_best": {
+    "cer": 6.3,
+    "tamil_cer": 4.31,
+    "wer": 31.16,
+    "pages_better_than_stock": 0,
+    "pages_worse_than_stock": 0
+   },
+   "tam_v3": {
+    "cer": 3.4,
+    "tamil_cer": 2.07,
+    "wer": 19.08,
+    "pages_better_than_stock": 182,
+    "pages_worse_than_stock": 0
+   },
+   "v31_best": {
+    "cer": 3.2,
+    "tamil_cer": 1.89,
+    "wer": 18.0,
+    "pages_better_than_stock": 183,
+    "pages_worse_than_stock": 0
+   },
+   "v31_int": {
+    "cer": 3.4,
+    "tamil_cer": 2.12,
+    "wer": 18.27,
+    "pages_better_than_stock": 181,
+    "pages_worse_than_stock": 0
+   },
+   "v31_fast": {
+    "cer": 3.83,
+    "tamil_cer": 2.45,
+    "wer": 19.89,
+    "pages_better_than_stock": 171,
+    "pages_worse_than_stock": 5
+   }
+  }
+ },
+ "resolution_real": {
+  "pages": 167,
+  "levels": [
+   "as scanned",
+   "300 DPI",
+   "200 DPI",
+   "150 DPI",
+   "100 DPI",
+   "72 DPI"
+  ],
+  "models": {
+   "stock_best": {
+    "as scanned": {
+     "cer": 6.41,
+     "wer": 32.21
+    },
+    "300 DPI": {
+     "cer": 6.18,
+     "wer": 30.69
+    },
+    "200 DPI": {
+     "cer": 5.83,
+     "wer": 28.18
+    },
+    "150 DPI": {
+     "cer": 5.88,
+     "wer": 26.97
+    },
+    "100 DPI": {
+     "cer": 6.63,
+     "wer": 31.72
+    },
+    "72 DPI": {
+     "cer": 15.01,
+     "wer": 50.5
+    }
+   },
+   "tam_v3": {
+    "as scanned": {
+     "cer": 3.4,
+     "wer": 19.27
+    },
+    "300 DPI": {
+     "cer": 3.51,
+     "wer": 18.77
+    },
+    "200 DPI": {
+     "cer": 3.52,
+     "wer": 17.29
+    },
+    "150 DPI": {
+     "cer": 3.9,
+     "wer": 17.77
+    },
+    "100 DPI": {
+     "cer": 5.5,
+     "wer": 24.94
+    },
+    "72 DPI": {
+     "cer": 22.64,
+     "wer": 58.56
+    }
+   },
+   "v31_best": {
+    "as scanned": {
+     "cer": 3.2,
+     "wer": 18.11
+    },
+    "300 DPI": {
+     "cer": 3.28,
+     "wer": 17.44
+    },
+    "200 DPI": {
+     "cer": 3.35,
+     "wer": 16.37
+    },
+    "150 DPI": {
+     "cer": 3.68,
+     "wer": 16.48
+    },
+    "100 DPI": {
+     "cer": 4.48,
+     "wer": 20.74
+    },
+    "72 DPI": {
+     "cer": 18.15,
+     "wer": 47.5
+    }
+   },
+   "v31_int": {
+    "as scanned": {
+     "cer": 3.42,
+     "wer": 18.38
+    },
+    "300 DPI": {
+     "cer": 3.46,
+     "wer": 17.62
+    },
+    "200 DPI": {
+     "cer": 3.42,
+     "wer": 16.49
+    },
+    "150 DPI": {
+     "cer": 3.71,
+     "wer": 16.57
+    },
+    "100 DPI": {
+     "cer": 4.43,
+     "wer": 20.65
+    },
+    "72 DPI": {
+     "cer": 17.93,
+     "wer": 47.57
+    }
+   },
+   "v31_fast": {
+    "as scanned": {
+     "cer": 3.94,
+     "wer": 20.32
+    },
+    "300 DPI": {
+     "cer": 3.89,
+     "wer": 19.27
+    },
+    "200 DPI": {
+     "cer": 3.72,
+     "wer": 17.95
+    },
+    "150 DPI": {
+     "cer": 3.99,
+     "wer": 17.95
+    },
+    "100 DPI": {
+     "cer": 5.56,
+     "wer": 23.95
+    },
+    "72 DPI": {
+     "cer": 22.12,
+     "wer": 55.51
+    }
+   }
+  }
+ },
+ "resolution_old": {
+  "pages": 45,
+  "levels": [
+   "as scanned",
+   "300 DPI",
+   "200 DPI",
+   "150 DPI",
+   "100 DPI",
+   "72 DPI"
+  ],
+  "models": {
+   "stock_best": {
+    "as scanned": {
+     "cer": 15.74,
+     "wer": 71.25
+    },
+    "300 DPI": {
+     "cer": 16.04,
+     "wer": 66.92
+    },
+    "200 DPI": {
+     "cer": 14.12,
+     "wer": 62.81
+    },
+    "150 DPI": {
+     "cer": 14.66,
+     "wer": 63.53
+    },
+    "100 DPI": {
+     "cer": 18.89,
+     "wer": 69.17
+    },
+    "72 DPI": {
+     "cer": 36.02,
+     "wer": 84.44
+    }
+   },
+   "tam_v3": {
+    "as scanned": {
+     "cer": 7.81,
+     "wer": 42.88
+    },
+    "300 DPI": {
+     "cer": 9.13,
+     "wer": 40.23
+    },
+    "200 DPI": {
+     "cer": 8.03,
+     "wer": 39.42
+    },
+    "150 DPI": {
+     "cer": 8.67,
+     "wer": 40.58
+    },
+    "100 DPI": {
+     "cer": 16.27,
+     "wer": 56.23
+    },
+    "72 DPI": {
+     "cer": 43.07,
+     "wer": 86.22
+    }
+   },
+   "v31_best": {
+    "as scanned": {
+     "cer": 7.43,
+     "wer": 40.18
+    },
+    "300 DPI": {
+     "cer": 8.76,
+     "wer": 38.49
+    },
+    "200 DPI": {
+     "cer": 7.59,
+     "wer": 37.19
+    },
+    "150 DPI": {
+     "cer": 8.09,
+     "wer": 37.7
+    },
+    "100 DPI": {
+     "cer": 14.02,
+     "wer": 49.58
+    },
+    "72 DPI": {
+     "cer": 38.39,
+     "wer": 78.86
+    }
+   },
+   "v31_int": {
+    "as scanned": {
+     "cer": 7.78,
+     "wer": 40.99
+    },
+    "300 DPI": {
+     "cer": 8.86,
+     "wer": 38.7
+    },
+    "200 DPI": {
+     "cer": 7.62,
+     "wer": 37.41
+    },
+    "150 DPI": {
+     "cer": 8.09,
+     "wer": 38.02
+    },
+    "100 DPI": {
+     "cer": 13.91,
+     "wer": 50.15
+    },
+    "72 DPI": {
+     "cer": 38.1,
+     "wer": 79.01
+    }
+   },
+   "v31_fast": {
+    "as scanned": {
+     "cer": 8.68,
+     "wer": 44.83
+    },
+    "300 DPI": {
+     "cer": 9.73,
+     "wer": 42.05
+    },
+    "200 DPI": {
+     "cer": 8.3,
+     "wer": 40.48
+    },
+    "150 DPI": {
+     "cer": 9.06,
+     "wer": 41.52
+    },
+    "100 DPI": {
+     "cer": 16.59,
+     "wer": 55.39
+    },
+    "72 DPI": {
+     "cer": 42.9,
+     "wer": 84.77
+    }
+   }
+  }
+ },
+ "ranlp2025": {
+  "lines": 7000,
+  "psm": 3,
+  "raw": true,
+  "crashed": 0,
+  "models": {
+   "stock_best": {
+    "cer": 7.37,
+    "wer": 57.92
+   },
+   "tam_v3": {
+    "cer": 0.8,
+    "wer": 12.82
+   },
+   "v31_best": {
+    "cer": 1.21,
+    "wer": 19.28
+   },
+   "v31_int": {
+    "cer": 1.27,
+    "wer": 20.54
+   },
+   "v31_fast": {
+    "cer": 1.46,
+    "wer": 22.1
+   }
+  }
+ },
+ "ranlp2025_spaces": {
+  "stock_best": {
+   "cer_without_spaces": 7.52,
+   "spaces_added": 540,
+   "spaces_lost": 626
+  },
+  "tam_v3": {
+   "cer_without_spaces": 0.31,
+   "spaces_added": 1588,
+   "spaces_lost": 128
+  },
+  "v31_best": {
+   "cer_without_spaces": 0.45,
+   "spaces_added": 2491,
+   "spaces_lost": 140
+  },
+  "v31_int": {
+   "cer_without_spaces": 0.44,
+   "spaces_added": 2738,
+   "spaces_lost": 120
+  },
+  "v31_fast": {
+   "cer_without_spaces": 0.64,
+   "spaces_added": 2746,
+   "spaces_lost": 145
+  }
+ },
+ "tamil_ocr_benchmark": {
+  "lines": 200,
+  "psm": 7,
+  "raw": false,
+  "crashed": 0,
+  "models": {
+   "stock_best": {
+    "cer": 5.42,
+    "wer": 9.92
+   },
+   "tam_v3": {
+    "cer": 1.53,
+    "wer": 8.47
+   },
+   "v31_best": {
+    "cer": 1.03,
+    "wer": 7.15
+   },
+   "v31_int": {
+    "cer": 1.02,
+    "wer": 6.94
+   },
+   "v31_fast": {
+    "cer": 0.55,
+    "wer": 4.86
+   }
+  }
+ },
+ "rendered_psm7": {
+  "lines": 2051,
+  "psm": 7,
+  "raw": false,
+  "crashed": 0,
+  "models": {
+   "stock_best": {
+    "cer": 5.77,
+    "wer": 19.72,
+    "held-out font": {
+     "lines": 63,
+     "cer": 11.69,
+     "wer": 36.44
+    }
+   },
+   "tam_v3": {
+    "cer": 2.26,
+    "wer": 7.6,
+    "held-out font": {
+     "lines": 63,
+     "cer": 6.32,
+     "wer": 26.27
+    }
+   },
+   "v31_best": {
+    "cer": 2.06,
+    "wer": 6.22,
+    "held-out font": {
+     "lines": 63,
+     "cer": 5.77,
+     "wer": 21.19
+    }
+   },
+   "v31_int": {
+    "cer": 2.05,
+    "wer": 6.19,
+    "held-out font": {
+     "lines": 63,
+     "cer": 5.62,
+     "wer": 19.92
+    }
+   },
+   "v31_fast": {
+    "cer": 2.47,
+    "wer": 8.38,
+    "held-out font": {
+     "lines": 63,
+     "cer": 6.72,
+     "wer": 25.0
+    }
+   }
+  }
+ },
+ "rendered_psm13": {
+  "lines": 2051,
+  "psm": 13,
+  "raw": false,
+  "crashed": 0,
+  "models": {
+   "stock_best": {
+    "cer": 5.57,
+    "wer": 22.86,
+    "held-out font": {
+     "lines": 63,
+     "cer": 9.23,
+     "wer": 39.41
+    }
+   },
+   "tam_v3": {
+    "cer": 1.54,
+    "wer": 7.12,
+    "held-out font": {
+     "lines": 63,
+     "cer": 3.81,
+     "wer": 25.0
+    }
+   },
+   "v31_best": {
+    "cer": 1.19,
+    "wer": 5.5,
+    "held-out font": {
+     "lines": 63,
+     "cer": 2.36,
+     "wer": 16.1
+    }
+   },
+   "v31_int": {
+    "cer": 1.19,
+    "wer": 5.53,
+    "held-out font": {
+     "lines": 63,
+     "cer": 2.41,
+     "wer": 15.68
+    }
+   },
+   "v31_fast": {
+    "cer": 1.59,
+    "wer": 7.28,
+    "held-out font": {
+     "lines": 63,
+     "cer": 3.61,
+     "wer": 20.34
+    }
+   }
+  }
+ },
+ "photos": {
+  "lines": 1255,
+  "psm": 13,
+  "raw": false,
+  "crashed": 0,
+  "models": {
+   "stock_best": {
+    "cer": 11.71,
+    "wer": 32.11,
+    "book-contents-or-covers": {
+     "lines": 155,
+     "cer": 2.57,
+     "wer": 11.82
+    },
+    "papers": {
+     "lines": 135,
+     "cer": 5.39,
+     "wer": 14.21
+    },
+    "trade-documents": {
+     "lines": 118,
+     "cer": 2.68,
+     "wer": 13.41
+    },
+    "notes": {
+     "lines": 107,
+     "cer": 46.41,
+     "wer": 99.76
+    },
+    "whiteboard-blackboard": {
+     "lines": 80,
+     "cer": 56.47,
+     "wer": 90.71
+    }
+   },
+   "tam_v3": {
+    "cer": 9.15,
+    "wer": 24.59,
+    "book-contents-or-covers": {
+     "lines": 155,
+     "cer": 2.01,
+     "wer": 6.79
+    },
+    "papers": {
+     "lines": 135,
+     "cer": 2.41,
+     "wer": 11.01
+    },
+    "trade-documents": {
+     "lines": 118,
+     "cer": 1.13,
+     "wer": 5.43
+    },
+    "notes": {
+     "lines": 107,
+     "cer": 37.61,
+     "wer": 101.22
+    },
+    "whiteboard-blackboard": {
+     "lines": 80,
+     "cer": 42.46,
+     "wer": 82.86
+    }
+   },
+   "v31_best": {
+    "cer": 8.2,
+    "wer": 21.12,
+    "book-contents-or-covers": {
+     "lines": 155,
+     "cer": 1.62,
+     "wer": 5.98
+    },
+    "papers": {
+     "lines": 135,
+     "cer": 1.16,
+     "wer": 5.84
+    },
+    "trade-documents": {
+     "lines": 118,
+     "cer": 1.07,
+     "wer": 5.8
+    },
+    "notes": {
+     "lines": 107,
+     "cer": 35.54,
+     "wer": 92.7
+    },
+    "whiteboard-blackboard": {
+     "lines": 80,
+     "cer": 39.14,
+     "wer": 77.14
+    }
+   },
+   "v31_int": {
+    "cer": 8.43,
+    "wer": 21.44,
+    "book-contents-or-covers": {
+     "lines": 155,
+     "cer": 1.63,
+     "wer": 5.98
+    },
+    "papers": {
+     "lines": 135,
+     "cer": 1.07,
+     "wer": 5.29
+    },
+    "trade-documents": {
+     "lines": 118,
+     "cer": 1.07,
+     "wer": 5.8
+    },
+    "notes": {
+     "lines": 107,
+     "cer": 37.12,
+     "wer": 95.38
+    },
+    "whiteboard-blackboard": {
+     "lines": 80,
+     "cer": 38.29,
+     "wer": 75.71
+    }
+   },
+   "v31_fast": {
+    "cer": 9.25,
+    "wer": 23.03,
+    "book-contents-or-covers": {
+     "lines": 155,
+     "cer": 2.0,
+     "wer": 6.39
+    },
+    "papers": {
+     "lines": 135,
+     "cer": 0.69,
+     "wer": 4.52
+    },
+    "trade-documents": {
+     "lines": 118,
+     "cer": 1.23,
+     "wer": 7.25
+    },
+    "notes": {
+     "lines": 107,
+     "cer": 43.73,
+     "wer": 101.95
+    },
+    "whiteboard-blackboard": {
+     "lines": 80,
+     "cer": 47.49,
+     "wer": 85.0
+    }
+   }
+  }
+ },
+ "hw_lines": {
+  "lines": 3570,
+  "psm": 13,
+  "raw": false,
+  "crashed": 0,
+  "models": {
+   "stock_best": {
+    "cer": 52.72,
+    "wer": 143.0
+   },
+   "tam_v3": {
+    "cer": 44.81,
+    "wer": 158.45
+   },
+   "v31_best": {
+    "cer": 43.45,
+    "wer": 156.09
+   },
+   "v31_int": {
+    "cer": 44.15,
+    "wer": 161.02
+   },
+   "v31_fast": {
+    "cer": 49.98,
+    "wer": 166.39
+   }
+  }
+ },
+ "hw_words": {
+  "lines": 16184,
+  "psm": 13,
+  "raw": false,
+  "crashed": 0,
+  "models": {
+   "stock_best": {
+    "cer": 60.03,
+    "wer": 168.85
+   },
+   "tam_v3": {
+    "cer": 53.34,
+    "wer": 193.09
+   },
+   "v31_best": {
+    "cer": 51.82,
+    "wer": 177.76
+   },
+   "v31_int": {
+    "cer": 52.89,
+    "wer": 184.3
+   },
+   "v31_fast": {
+    "cer": 58.57,
+    "wer": 191.13
+   }
+  }
+ },
+ "speed": {
+  "pages": 8,
+  "runs": 3,
+  "models": {
+   "stock_best": {
+    "sec_per_page": 1.555,
+    "peak_mb": 61,
+    "file_mb": 6.0,
+    "file": "tam.traineddata"
+   },
+   "tam_v3": {
+    "sec_per_page": 1.635,
+    "peak_mb": 70,
+    "file_mb": 8.5,
+    "file": "tam_v3.traineddata"
+   },
+   "v31_best": {
+    "sec_per_page": 1.631,
+    "peak_mb": 71,
+    "file_mb": 7.3,
+    "file": "tam_best_v3.1.traineddata"
+   },
+   "v31_int": {
+    "sec_per_page": 1.201,
+    "peak_mb": 64,
+    "file_mb": 4.6,
+    "file": "tam_v3.1.traineddata"
+   },
+   "v31_fast": {
+    "sec_per_page": 1.169,
+    "peak_mb": 63,
+    "file_mb": 4.4,
+    "file": "tam_fast_v3.1.traineddata"
+   }
+  }
+ }
+}

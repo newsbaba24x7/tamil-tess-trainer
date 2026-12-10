@@ -3,7 +3,7 @@
 **tam_v3.1** is a set of three open Tesseract models for printed Tamil, one for each kind of
 official Tesseract model: `tam_best_v3.1` (float, most accurate), `tam_v3.1` (integer) and
 `tam_fast_v3.1` (a smaller network). They were fine-tuned from tam_v3 with a cleaned character
-set, 16,012 of tam_v3's own real scanned lines, and new rendered lines with Tamil numerals,
+set, 16,012 of the real scanned lines tam_v2 and tam_v3 were trained on, and new rendered lines with Tamil numerals,
 English words and punctuation. On tam_v3's 3,968 real test lines, the best model makes 14% fewer
 character errors and 13% fewer word errors than tam_v3.
 
@@ -18,17 +18,23 @@ tesseract page.png out -l tam_v3.1 --tessdata-dir .
 | integer | 3.56% / 21.2% | 1.21% / 8.0% | **1.04% / 7.0%** |
 | fast | 4.18% / 22.8% | – | **1.33% / 8.3%** |
 
-Scored as for tam_v3 (zero-width characters dropped, quote and dash variants folded). tam_v3.1
-has not yet been measured on the whole-page, benchmark and low-resolution tests below. The three
+Scored as for tam_v3 (zero-width characters dropped, quote and dash variants folded). On tam_v3's
+other tests, run with Tesseract 5.5.4, tam_best_v3.1 is better than tam_v3 on 197 whole pages (CER
+3.20% against 3.40%; stock 6.30%), the Tamil OCR Benchmark and every scanning resolution, but worse
+on RANLP 2025 (1.21% against 0.80%), mostly from spaces put inside words. At 72 DPI it makes more
+errors than the stock model (18.15% against 15.01%), as tam_v3 does. All results:
+[benchmark page](https://newsbaba24x7.github.io/tamil-tess-trainer/benchmarks/#more-tests). The three
 files are proposed as replacements for `tam` in Tesseract's tessdata_best, tessdata and
 tessdata_fast. Details: [model card](MODEL_CARD.md),
 [release v3.1.0](https://github.com/newsbaba24x7/tamil-tess-trainer/releases/tag/v3.1.0).
 
 ### Previous model: tam_v3
 
-**tam_v3** is an open Tesseract model for printed Tamil. It was fine-tuned from tam_v2 with
-openly licensed fonts and 174,624 real scanned lines from 394 books and periodical issues whose
-text was proofread on Tamil Wikisource. On 197 real scanned pages it never saw, it makes 46% fewer
+**tam_v3** is an open Tesseract model for printed Tamil. It was fine-tuned from tam_v2 (trained on
+24,445 real lines from 37 books) with openly licensed fonts and 150,179 real scanned lines from 357
+more books and periodical issues whose text was proofread on Tamil Wikisource. (Until December 2026
+this said 174,624 lines from 394 books: an import bug kept tam_v2's lines out of tam_v3's training;
+see [CHANGELOG.md](CHANGELOG.md).) On 197 real scanned pages it never saw, it makes 46% fewer
 character errors than the stock model and 16% fewer than tam_v2, and it is better than stock on
 179 of the pages and worse on none.
 
@@ -41,8 +47,9 @@ character errors than the stock model and 16% fewer than tam_v2, and it is bette
 | Tamil OCR Benchmark (English words in Tamil): CER | 5.44% | 3.25% | **1.54%** |
 | RANLP 2025: CER (Google Document AI: 0.78%) | 7.36% | 1.15% | **0.80%** |
 
-At very low resolution (72–96 DPI) tam_v3 is about level with tam_v2 and the stock model, and
-slightly behind both on old books at 72 DPI; scan at 300 DPI where you can.
+At 100 DPI and above tam_v3 makes fewer errors than the stock model. At 72 DPI it makes more:
+22.64% CER against 15.01% on 167 test pages shrunk to 72 DPI, and 43.20% against 36.22% on 45
+old-book pages (tam_v2: 18.47% and 40.14%). Scan at 300 DPI where you can.
 
 **Project page: [newsbaba24x7.github.io/tamil-tess-trainer](https://newsbaba24x7.github.io/tamil-tess-trainer/)**,
 an overview with features, every benchmark result, the models and references.
@@ -641,9 +648,11 @@ works too; it keeps fewer lines.
 
 ## V3: more real lines
 
-tam_v3 continues tam_v2's training with seven times as many real lines: 174,624 lines from 394
-books and periodical issues (tam_v2: 24,445 from 37 books), shown once each, and 91,530 rendered
-lines in the same 233 open font styles. The rendering text adds sentences from Tamil Wikipedia,
+tam_v3 continues tam_v2's training with six times as many real lines: 150,179 lines from 357 more
+books and periodical issues (tam_v2: 24,445 from 37 books), and 91,530 rendered lines in the same
+233 open font styles. The plan was to show tam_v2's lines again too (174,624 lines from 394 books,
+each once), but the import step gave both sets the same file names, so the new lines overwrote
+tam_v2's: 24,445 of the new lines were shown twice and tam_v2's not at all. The rendering text adds sentences from Tamil Wikipedia,
 which often write an English name after the Tamil one. Results, training data and limits are in
 the [model card](MODEL_CARD.md).
 
@@ -656,6 +665,8 @@ the [model card](MODEL_CARD.md).
 | RANLP 2025: CER / WER | 7.36% / 58.0% | 1.15% / 17.9% | **0.80% / 12.8%** |
 | rendered held-out lines: CER | 5.82% | 2.30% | **2.25%** |
 | old-book pages at 72 DPI: CER | **21.6%** | 22.3% | 23.5% |
+| 167 test pages shrunk to 72 DPI: CER | **15.01%** | 18.47% | 22.64% |
+| 45 old-book pages shrunk to 72 DPI: CER | **36.22%** | 40.14% | 43.20% |
 | contemporary pages at 300 / 96 DPI: CER | 2.60% / 19.6% | 2.02% / **19.2%** | **1.68%** / 19.3% |
 
 ```bash

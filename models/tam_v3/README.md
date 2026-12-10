@@ -2,10 +2,11 @@
 
 `tam_v3` is a Tesseract 5 LSTM model for printed Tamil, fine-tuned from `tam_v2`, which was
 fine-tuned from Tesseract's official `tam` model (tessdata_best). It was trained only on openly
-licensed fonts and openly licensed text, plus 174,624 real scanned lines from 394 proofread
-books and periodical issues. Use it in place of `tam` or `tam_v2`.
+licensed fonts and openly licensed text, plus 150,179 real scanned lines from 357 proofread
+books and periodical issues (tam_v2 was trained on 24,445 lines from 37 others). Use it in place
+of `tam` or `tam_v2`.
 
-**Superseded by tam_v3.1** (release [v3.1.0](https://github.com/newsbaba24x7/tamil-tess-trainer/releases/tag/v3.1.0), [model card](../../MODEL_CARD.md)), which is more accurate on tam_v3's real test lines. tam_v3 has been measured on more test sets (whole pages, public benchmarks, low resolution). A licence review made for tam_v3.1 found that some licences recorded for the fonts below are unverified or differ from the records; see [models/tam_v3.1/LICENSING.md](../tam_v3.1/LICENSING.md), section 3.
+**Superseded by tam_v3.1** (release [v3.1.0](https://github.com/newsbaba24x7/tamil-tess-trainer/releases/tag/v3.1.0), [model card](../../MODEL_CARD.md)), which is more accurate than tam_v3 on its real test lines, whole pages, the Tamil OCR Benchmark and every scanning resolution, but less accurate on RANLP 2025 (CER 1.21% against 0.80%); see the [benchmark page](https://newsbaba24x7.github.io/tamil-tess-trainer/benchmarks/#more-tests). A licence review made for tam_v3.1 found that some licences recorded for the fonts below are unverified or differ from the records; see [models/tam_v3.1/LICENSING.md](../tam_v3.1/LICENSING.md), section 3.
 
 | | |
 |---|---|
@@ -46,6 +47,8 @@ rate; lower is better.
 | RANLP 2025 synthetic Tamil (7,000 lines, the paper's scoring), CER / WER | 7.36% / 58.0% | 1.15% / 17.9% | **0.80% / 12.8%** |
 | Rendered lines in fonts and text never trained on, CER | 5.82% | 2.30% | **2.25%** |
 | Old-book pages rescaled to 72 DPI, CER | **21.6%** | 22.3% | 23.5% |
+| 167 test pages shrunk to 72 DPI, CER | **15.01%** | 18.47% | 22.64% |
+| 45 old-book pages shrunk to 72 DPI, CER | **36.22%** | 40.14% | 43.20% |
 | Contemporary pages at 300 DPI, CER | 2.60% | 2.02% | **1.68%** |
 | Contemporary pages at 96 DPI, CER | 19.6% | **19.2%** | 19.3% |
 
@@ -62,15 +65,18 @@ METEOR, is on the [benchmark page](https://newsbaba24x7.github.io/tamil-tess-tra
 
 ## Training data
 
-- **Real scanned lines:** 174,624 lines from 394 proofread Tamil Wikisource books and periodical
-  issues, each shown once: tam_v2's 24,445 lines from 37 books, and 150,179 lines from 357 more.
-  Pages come from archive.org copies of the scans (116,797 lines) or from the scans on Wikimedia
+- **Real scanned lines:** 150,179 lines from 357 proofread Tamil Wikisource books and periodical
+  issues. This card said 174,624 lines from 394 books, each shown once, until December 2026: the
+  plan was to show tam_v2's 24,445 lines from 37 books again too, but the import step gave both
+  sets the same file names, so the new lines overwrote tam_v2's. tam_v3 saw 24,445 of the new
+  lines twice and tam_v2's not at all (tam_v2 had already been trained on them, three times each).
+  Pages come from archive.org copies of the scans (92,352 lines) or from the scans on Wikimedia
   (57,827 lines). Among them are 11 issues of the newspaper Dravida Nadu (1945, 1950 and 1954;
-  its other years are kept for testing) and 2 magazine issues. 127 of the books were printed
-  before the 1978 script reform; 72 have no year. No test book was used, and 67 lines whose text
+  its other years are kept for testing) and 2 magazine issues. 113 of the books were printed
+  before the 1978 script reform; 62 have no year. No test book was used, and 67 lines whose text
   shares a run of four words with any test set were left out. The full list, with page links,
   line boxes and text, is `tam_v3-real-lines.jsonl.gz`; `tools/crop_lines.py` rebuilds the line
-  images from it.
+  images from it. Its 174,624 `train` lines include tam_v2's 24,445, which tam_v3 did not see.
 - **Rendered lines:** 91,530 training lines in the same 233 openly licensed font styles as
   tam_v2 (450 lines per style), with scan-like damage. Three families (Tiro Tamil, TAU-Kambar,
   Sundaram-20) were held out for testing. Fonts and licences:
@@ -93,9 +99,10 @@ learning rate 0.0001, 4 h 28 min on 2 CPU threads. All settings are in
 
 ## Limitations
 
-- **Very low-resolution scans are read poorly, and 72 DPI slightly worse than before.** Old-book
-  pages give 23.5% CER at 72 DPI (tam_v2 22.3%, stock 21.6%) and contemporary pages 19.3% at
-  96 DPI. Almost all the real training lines come from high-resolution scans. A further round of
+- **Very low-resolution scans are read poorly, and at 72 DPI worse than by the stock model.**
+  Pages shrunk to 72 DPI give 22.64% CER (stock 15.01%, tam_v2 18.47%; 167 test pages) and
+  43.20% on old books (stock 36.22%, tam_v2 40.14%; 45 pages). Old-book pages scanned at 72 DPI
+  give 23.5% (stock 21.6%) and contemporary pages 19.3% at 96 DPI. Almost all the real training lines come from high-resolution scans. A further round of
   training on shrunken copies of them brought 72 DPI to 20.6%, but made the model split words
   with spurious spaces elsewhere (RANLP 2025 CER went from 0.80% to 1.75%), so it was not used.
   Scan at 300 DPI where you can.
