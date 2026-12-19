@@ -5,6 +5,12 @@ Model releases are on the [Releases page](https://github.com/newsbaba24x7/tamil-
 
 ## Since v3.1.0 (documentation and website only, no model changes)
 
+### 19 December 2026
+
+- **Status page checked again.** The three pull requests to Tesseract are still open, with no conflicts and no
+  review yet. The page now mentions the test results we posted on them on 10 December, and those posts of ours
+  no longer show as "New activity".
+
 ### 10 December 2026
 
 - **Corrected: tam_v3's real training lines.** tam_v3 was described as trained on 174,624 real scanned lines
