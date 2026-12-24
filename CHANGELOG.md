@@ -5,6 +5,11 @@ Model releases are on the [Releases page](https://github.com/newsbaba24x7/tamil-
 
 ## Since v3.1.0 (documentation and website only, no model changes)
 
+### 24 December 2026
+
+- **Status page checked again.** The three pull requests to Tesseract are still open, with no conflicts and no
+  review yet.
+
 ### 23 December 2026
 
 - **Status page checked again.** The three pull requests to Tesseract are still open, with no conflicts and no
